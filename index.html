@@ -1,1114 +1,1341 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Radio Pro">
-    <title>INTERNET RADIO PRO</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        :root {
-            --bg-main: #0d0d0d;
-            --bg-card: #141414;
-            --bg-input: #0a0a0a;
-            --accent: #00ff88;
-            --accent-glow: rgba(0, 255, 136, 0.25);
-            --accent-soft: rgba(0, 255, 136, 0.1);
-            --text-main: #ffffff;
-            --text-muted: #888888;
-            --border-color: #222222;
-            --btn-stop-bg: #2a1113;
-            --btn-stop-color: #ff4d4d;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Radio Pro" />
+  <title>INTERNET RADIO PRO — Web</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --card: #1b1a18;
+      --border: #2d2a26;
+      --input: #141312;
+      --accent: #f59e0b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --stop-bg: #361417;
+      --stop-border: #7f1d1d;
+      --stop-fg: #f87171;
+    }
 
-        body[data-theme="cyberpunk"] {
-            --bg-main: #0d0d0d; --bg-card: #141414; --bg-input: #0a0a0a;
-            --accent: #00ff88; --accent-glow: rgba(0, 255, 136, 0.25); --accent-soft: rgba(0, 255, 136, 0.1);
-            --text-main: #ffffff; --text-muted: #888888; --border-color: #222222;
-            --btn-stop-bg: #2a1113; --btn-stop-color: #ff4d4d;
-        }
-        body[data-theme="synthwave"] {
-            --bg-main: #1a0933; --bg-card: #261245; --bg-input: #120526;
-            --accent: #ff007f; --accent-glow: rgba(255, 0, 127, 0.3); --accent-soft: rgba(0, 240, 255, 0.15);
-            --text-main: #00f0ff; --text-muted: #b182e6; --border-color: #ff007f55;
-            --btn-stop-bg: #4a0d2e; --btn-stop-color: #ff55aa;
-        }
-        body[data-theme="oled"] {
-            --bg-main: #000000; --bg-card: #080808; --bg-input: #101010;
-            --accent: #3b82f6; --accent-glow: rgba(59, 130, 246, 0.25); --accent-soft: rgba(59, 130, 246, 0.12);
-            --text-main: #f3f4f6; --text-muted: #6b7280; --border-color: #1f2937;
-            --btn-stop-bg: #1f1315; --btn-stop-color: #ef4444;
-        }
-        body[data-theme="retro"] {
-            --bg-main: #1c1917; --bg-card: #292524; --bg-input: #151413;
-            --accent: #f59e0b; --accent-glow: rgba(245, 158, 11, 0.25); --accent-soft: rgba(245, 158, 11, 0.12);
-            --text-main: #fef3c7; --text-muted: #a8a29e; --border-color: #44403c;
-            --btn-stop-bg: #321a18; --btn-stop-color: #f87171;
-        }
-        body[data-theme="matrix"] {
-            --bg-main: #020d04; --bg-card: #061a0a; --bg-input: #010803;
-            --accent: #22c55e; --accent-glow: rgba(34, 197, 94, 0.3); --accent-soft: rgba(34, 197, 94, 0.12);
-            --text-main: #dcfce7; --text-muted: #4ade80; --border-color: #14532d;
-            --btn-stop-bg: #1c0d0d; --btn-stop-color: #f87171;
-        }
-        body[data-theme="ocean"] {
-            --bg-main: #06101e; --bg-card: #0c1c30; --bg-input: #040a14;
-            --accent: #38bdf8; --accent-glow: rgba(56, 189, 248, 0.3); --accent-soft: rgba(56, 189, 248, 0.12);
-            --text-main: #e0f2fe; --text-muted: #7dd3fc; --border-color: #0369a1;
-            --btn-stop-bg: #2a1113; --btn-stop-color: #ff4d4d;
-        }
-        body[data-theme="sunset"] {
-            --bg-main: #1e111a; --bg-card: #2e1a29; --bg-input: #140a12;
-            --accent: #fb7185; --accent-glow: rgba(251, 113, 133, 0.3); --accent-soft: rgba(251, 113, 133, 0.12);
-            --text-main: #ffe4e6; --text-muted: #fda4af; --border-color: #881337;
-            --btn-stop-bg: #111a2e; --btn-stop-color: #60a5fa;
-        }
-        body[data-theme="light"] {
-            --bg-main: #f3f4f6; --bg-card: #ffffff; --bg-input: #e5e7eb;
-            --accent: #10b981; --accent-glow: rgba(16, 185, 129, 0.15); --accent-soft: rgba(16, 185, 129, 0.1);
-            --text-main: #111827; --text-muted: #6b7280; --border-color: #e5e7eb;
-            --btn-stop-bg: #fee2e2; --btn-stop-color: #ef4444;
-        }
-        body[data-theme="cyber-gold"] {
-            --bg-main: #0a0a0a; --bg-card: #141412; --bg-input: #050505;
-            --accent: #ffd700; --accent-glow: rgba(255, 215, 0, 0.3); --accent-soft: rgba(255, 215, 0, 0.12);
-            --text-main: #fffdf0; --text-muted: #9c9365; --border-color: #332f12;
-            --btn-stop-bg: #2c1a14; --btn-stop-color: #ff6b6b;
-        }
-        body[data-theme="emerald-glass"] {
-            --bg-main: #02140d; --bg-card: #052216; --bg-input: #010f09;
-            --accent: #34d399; --accent-glow: rgba(52, 211, 153, 0.3); --accent-soft: rgba(52, 211, 153, 0.12);
-            --text-main: #ecfdf5; --text-muted: #6ee7b7; --border-color: #064e3b;
-            --btn-stop-bg: #2a1113; --btn-stop-color: #f87171;
-        }
-        body[data-theme="purple-haze"] {
-            --bg-main: #130924; --bg-card: #1f1038; --bg-input: #0c0517;
-            --accent: #c084fc; --accent-glow: rgba(192, 132, 252, 0.3); --accent-soft: rgba(192, 132, 252, 0.15);
-            --text-main: #f3e8ff; --text-muted: #d8b4fe; --border-color: #581c87;
-            --btn-stop-bg: #3b0764; --btn-stop-color: #f43f5e;
-        }
-        body[data-theme="crimson-blood"] {
-            --bg-main: #140406; --bg-card: #21070b; --bg-input: #0a0203;
-            --accent: #f43f5e; --accent-glow: rgba(244, 63, 94, 0.3); --accent-soft: rgba(244, 63, 94, 0.12);
-            --text-main: #ffe4e6; --text-muted: #fda4af; --border-color: #881337;
-            --btn-stop-bg: #2b0b11; --btn-stop-color: #fb7185;
-        }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-main); color: var(--accent);
-            text-align: center; padding: 12px; margin: 0; user-select: none;
-            display: flex; flex-direction: column; min-height: 100vh;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        .container { max-width: 600px; margin: 0 auto; width: 100%; }
+    body {
+      margin: 0;
+      padding: 14px 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
 
-        .skin-selector {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 10px; background: var(--bg-card); padding: 8px 12px;
-            border-radius: 10px; border: 1px solid var(--border-color);
-        }
-        .skin-selector label { font-size: 11px; font-weight: bold; color: var(--text-muted); text-transform: uppercase; }
-        .skin-selector select {
-            background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-color);
-            padding: 6px 10px; border-radius: 6px; font-size: 12px; outline: none; cursor: pointer;
-        }
+    .app {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-        .custom-editor {
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            padding: 12px; border-radius: 10px; margin-bottom: 10px; display: none;
-            flex-direction: column; gap: 8px; text-align: left;
-        }
-        .custom-editor.active { display: flex; }
-        .color-picker-row {
-            display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-main);
-        }
-        .color-picker-row input[type="color"] {
-            border: none; width: 32px; height: 24px; background: none; cursor: pointer; border-radius: 4px;
-        }
-        .btn-apply-skin {
-            background-color: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-color);
-            padding: 8px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px; margin-top: 4px; text-align: center;
-        }
+    .panel {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
 
-        .screen {
-            background: #000000; padding: 12px; border-radius: 14px;
-            margin-bottom: 12px; border: 1px solid var(--border-color);
-            box-shadow: 0 4px 20px var(--accent-glow);
-            display: flex; flex-direction: column; align-items: center; gap: 10px;
-        }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-        .station-title {
-            font-size: 15px; font-weight: 800; word-break: break-word; text-align: center;
-            letter-spacing: 1.2px; color: var(--text-main); text-transform: uppercase;
-            width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
+    .top-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
 
-        .screen-middle-row {
-            display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px;
-        }
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-        .spectrum-side {
-            background: #030303; padding: 4px 5px; border-radius: 8px;
-            border: 1px solid #1a1a1a; display: flex; gap: 2px;
-            flex: 1; height: 86px; align-items: flex-end; justify-content: center;
-        }
+    select, input[type="text"] {
+      background-color: var(--input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      min-height: 42px;
+    }
 
-        .spectrum-col {
-            display: flex; flex-direction: column-reverse; gap: 2px; flex: 1; height: 100%; justify-content: flex-start;
-        }
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+    }
 
-        .spectrum-pixel {
-            width: 100%; height: 14px; background-color: #121212; border-radius: 1px;
-            transition: background-color 0.05s ease, box-shadow 0.05s ease;
-        }
+    button {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.14) 100%), var(--card);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-height: 44px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.1s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
 
-        .spectrum-pixel.row-0.lit { background-color: #311b92; box-shadow: 0 0 3px #311b92; }
-        .spectrum-pixel.row-1.lit { background-color: #0288d1; box-shadow: 0 0 3px #0288d1; }
-        .spectrum-pixel.row-2.lit { background-color: #00897b; box-shadow: 0 0 3px #00897b; }
-        .spectrum-pixel.row-3.lit { background-color: #fbc02d; box-shadow: 0 0 4px #fbc02d; }
-        .spectrum-pixel.row-4.lit { background-color: #f57c00; box-shadow: 0 0 4px #f57c00; }
-        .spectrum-pixel.row-5.lit { background-color: #d32f2f; box-shadow: 0 0 5px #d32f2f; }
+    @media (hover: hover) {
+      button:hover {
+        border-color: var(--accent);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      }
+    }
 
-        .screen-info-center {
-            display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0;
-        }
+    button:active {
+      transform: scale(0.96);
+      filter: brightness(1.08);
+    }
 
-        .station-logo {
-            width: 86px; height: 86px; border-radius: 12px; object-fit: cover; background: #080808;
-            border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 34px;
-        }
-        .station-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+    button.btn-stop {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.18) 100%), var(--stop-bg);
+      color: var(--stop-fg);
+      border-color: var(--stop-border);
+    }
 
-        .controls-grid {
-            display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 10px; margin-bottom: 10px;
-        }
-        .btn-ctrl {
-            background-color: var(--bg-card); color: var(--accent);
-            border: 1px solid var(--border-color); padding: 10px;
-            border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 13px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            touch-action: manipulation;
-        }
-        .btn-ctrl:active { transform: scale(0.95); }
-        .btn-stop {
-            background-color: var(--btn-stop-bg); color: var(--btn-stop-color);
-            border: 1px solid var(--btn-stop-color);
-        }
+    @media (hover: hover) {
+      button.btn-stop:hover {
+        border-color: var(--stop-fg);
+      }
+    }
 
-        .vol-box {
-            background: var(--bg-card); padding: 10px 14px; border-radius: 10px;
-            margin-bottom: 10px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--border-color);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .vol-box label { font-size: 11px; font-weight: bold; color: var(--text-muted); white-space: nowrap; }
-        .vol-box input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .screen {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+    }
 
-        h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin: 0 0 8px 0; text-align: left; }
-        
-        .collapsible-header {
-            display: flex; justify-content: space-between; align-items: center; cursor: pointer;
-            user-select: none; padding: 6px 0; -webkit-tap-highlight-color: transparent;
-        }
-        .collapsible-header span.arrow {
-            transition: transform 0.3s ease;
-            font-size: 12px;
-        }
-        .add-box.collapsed { display: none; }
+    .station-title {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      min-height: 22px;
+    }
 
-        .playlist-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-            gap: 10px;
-            max-height: 42vh;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            padding: 4px;
-            margin-bottom: 12px;
-        }
+    .spec-row {
+      display: grid;
+      grid-template-columns: 1fr 116px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
 
-        .station-tile {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 8px 6px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            position: relative;
-            cursor: pointer;
-            transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-        }
+    /* Піксельний спектр з index.html */
+    .spectrum-side {
+      background: #030303;
+      padding: 5px 6px;
+      border-radius: 12px;
+      border: 1px solid #1a1a1a;
+      display: flex;
+      gap: 3px;
+      height: 116px;
+      align-items: flex-end;
+      justify-content: center;
+    }
 
-        .station-tile:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-        }
+    .spectrum-col {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 2px;
+      flex: 1;
+      height: 100%;
+      justify-content: flex-start;
+    }
 
-        .station-tile:active {
-            transform: scale(0.96);
-        }
+    .spectrum-pixel {
+      width: 100%;
+      flex: 1;
+      min-height: 10px;
+      background-color: #121212;
+      border-radius: 2px;
+      transition: background-color 0.05s ease, box-shadow 0.05s ease;
+    }
 
-        .station-tile.active {
-            background-color: var(--accent-soft);
-            border: 1.5px solid var(--accent);
-            box-shadow: 0 0 12px var(--accent-glow);
-        }
+    .spectrum-pixel.row-0.lit { background-color: #311b92; box-shadow: 0 0 3px #311b92; }
+    .spectrum-pixel.row-1.lit { background-color: #0288d1; box-shadow: 0 0 3px #0288d1; }
+    .spectrum-pixel.row-2.lit { background-color: #00897b; box-shadow: 0 0 3px #00897b; }
+    .spectrum-pixel.row-3.lit { background-color: #fbc02d; box-shadow: 0 0 4px #fbc02d; }
+    .spectrum-pixel.row-4.lit { background-color: #f57c00; box-shadow: 0 0 4px #f57c00; }
+    .spectrum-pixel.row-5.lit { background-color: #d32f2f; box-shadow: 0 0 5px #d32f2f; }
 
-        .tile-fav {
-            position: absolute;
-            top: 6px;
-            left: 6px;
-            font-size: 14px;
-            opacity: 0.3;
-            cursor: pointer;
-            padding: 2px;
-            z-index: 2;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
+    .logo-box {
+      width: 116px;
+      height: 116px;
+      border-radius: 14px;
+      background-color: #ffffff;
+      color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      overflow: hidden;
+      margin: 0 auto;
+    }
 
-        .tile-fav.active {
-            opacity: 1;
-            color: #ffca28;
-        }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-        .tile-fav:hover {
-            transform: scale(1.2);
-        }
+    .transport-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
 
-        .tile-actions {
-            position: absolute;
-            top: 4px;
-            right: 4px;
-            display: flex;
-            gap: 2px;
-            z-index: 2;
-        }
+    .transport-row button {
+      min-height: 48px;
+      font-size: 20px;
+    }
 
-        .tile-btn {
-            background: rgba(0,0,0,0.6);
-            border-radius: 4px;
-            padding: 2px 4px;
-            font-size: 11px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
+    .vol-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+    }
 
-        .tile-btn:hover {
-            background: rgba(0,0,0,0.9);
-        }
+    .vol-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
 
-        .tile-logo {
-            width: 100%;
-            height: 100px;
-            border-radius: 10px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            overflow: hidden;
-            pointer-events: none;
-        }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 24px;
+      touch-action: manipulation;
+    }
 
-        .tile-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: fill;
-            border-radius: 10px;
-        }
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      padding-left: 2px;
+    }
 
-        .tile-name {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-main);
-            text-align: center;
-            margin-top: 6px;
-            line-height: 1.25;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            word-break: break-word;
-            pointer-events: none;
-            width: 100%;
-        }
+    /* Видимі рівно 3 ряди карток станцій */
+    .stations-scroll {
+      height: calc(3 * 132px + 2 * 10px + 12px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 6px 4px;
+      border-radius: 14px;
+    }
 
-        .tile-playing-icon {
-            font-size: 10px;
-            color: var(--accent);
-            margin-top: 4px;
-            pointer-events: none;
-            font-weight: bold;
-        }
+    @media (max-width: 620px) {
+      .stations-scroll {
+        height: calc(3 * 112px + 2 * 8px + 12px);
+      }
+    }
 
-        .add-box {
-            background: var(--bg-card); padding: 10px; border-radius: 12px;
-            margin-bottom: 10px; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-        }
-        .add-box input {
-            background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 8px;
-            padding: 9px; color: var(--text-main); font-size: 13px; outline: none;
-        }
-        .btn-row { display: flex; gap: 6px; }
-        .btn-add, .btn-action {
-            background-color: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-color);
-            padding: 9px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; flex: 1;
-        }
-        .btn-cancel-edit {
-            background-color: var(--btn-stop-bg); color: var(--btn-stop-color); border: 1px solid var(--btn-stop-color);
-            padding: 9px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; display: none;
-        }
-        .btn-cancel-edit.show { display: block; }
+    .stations-scroll::-webkit-scrollbar {
+      width: 10px;
+    }
 
-        .io-box {
-            background: var(--bg-card); padding: 10px; border-radius: 12px;
-            margin-bottom: 10px; border: 1px solid var(--border-color); display: flex; gap: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-        }
+    .stations-scroll::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
 
-        #toast {
-            visibility: hidden; min-width: 200px; background-color: var(--bg-card); color: var(--accent);
-            border: 1px solid var(--border-color); text-align: center; border-radius: 8px; padding: 10px;
-            position: fixed; z-index: 10; bottom: 20px; left: 50%; transform: translateX(-50%);
-            font-size: 13px; opacity: 0; transition: opacity 0.3s, visibility 0.3s;
-        }
-        #toast.show { visibility: visible; opacity: 1; }
-    </style>
+    .stations-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 5px;
+    }
+
+    /* Мінімум 3 в ряду на будь-якому екрані, 4 на ширших */
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 620px) {
+      .stations-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .spec-row {
+        grid-template-columns: 1fr 96px 1fr;
+      }
+      .logo-box {
+        width: 96px;
+        height: 96px;
+      }
+      .spectrum-side {
+        height: 96px;
+      }
+    }
+
+    /* Кнопка-картка станції: без тексту, логотип максимально розтягнутий, засвічування по контуру */
+    .station-btn {
+      width: 100%;
+      height: 132px;
+      padding: 4px;
+      background-color: var(--card);
+      background-image: none;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+    }
+
+    @media (hover: hover) {
+      .station-btn:hover {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent), 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent);
+      }
+    }
+
+    .station-btn:active {
+      transform: scale(0.97);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent), 0 0 20px color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+
+    .station-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 0 14px color-mix(in srgb, var(--accent) 38%, transparent);
+    }
+
+    @media (max-width: 620px) {
+      .station-btn {
+        height: 112px;
+        border-radius: 14px;
+      }
+    }
+
+    .card-logo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      overflow: hidden;
+      border-radius: 12px;
+      background-color: #ffffff;
+      color: #111111;
+    }
+
+    @media (max-width: 620px) {
+      .card-logo {
+        font-size: 34px;
+        border-radius: 10px;
+      }
+    }
+
+    .card-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .now-indicator {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      pointer-events: none;
+    }
+
+    /* Кольоровий олівець під кутом */
+    .edit-pencil {
+      font-size: 16px;
+      font-weight: 900;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.14), rgba(236, 72, 153, 0.14));
+      border-color: rgba(249, 115, 22, 0.35);
+    }
+
+    .edit-pencil span {
+      background: linear-gradient(135deg, #facc15 0%, #f97316 55%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      transform: rotate(-18deg);
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+      transition: transform 0.14s ease;
+    }
+
+    @media (hover: hover) {
+      .edit-pencil:hover span {
+        transform: rotate(-18deg) scale(1.15);
+      }
+    }
+
+    .del-btn {
+      color: var(--stop-fg);
+      border-color: rgba(248, 113, 113, 0.25);
+    }
+
+    .fav-btn.fav-active {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .footer-actions button {
+      min-height: 46px;
+      font-size: 15px;
+    }
+
+    .hint-text {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.4px;
+    }
+
+    .form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 36vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .editor-item {
+      background-color: var(--input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .editor-item.editing {
+      border-color: var(--accent);
+    }
+
+    .editor-item-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .editor-item-name {
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .editor-item-url {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .editor-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-action-btn {
+      min-width: 34px;
+      min-height: 34px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: none;
+    }
+  </style>
 </head>
-<body data-theme="cyberpunk">
-
-    <div class="container">
-        <div class="skin-selector">
-            <label for="theme-select">🎨 СКІН ОФОРМЛЕННЯ:</label>
-            <select id="theme-select">
-                <option value="cyberpunk">Cyberpunk (Neon)</option>
-                <option value="synthwave">Synthwave (80s)</option>
-                <option value="oled">OLED Black</option>
-                <option value="retro">Retro Amber</option>
-                <option value="matrix">Matrix (Green)</option>
-                <option value="ocean">Deep Ocean</option>
-                <option value="sunset">Sunset Vibe</option>
-                <option value="light">Light Minimal</option>
-                <option value="cyber-gold">Cyber Gold</option>
-                <option value="emerald-glass">Emerald Glass</option>
-                <option value="purple-haze">Purple Haze</option>
-                <option value="crimson-blood">Crimson Blood</option>
-                <option value="random">🎲 Random Skin</option>
-                <option value="custom">✏️ Свій скін (Кастом)</option>
-            </select>
-        </div>
-
-        <div class="custom-editor" id="custom-editor">
-            <div class="color-picker-row"><span>Основний фон:</span><input type="color" id="cp-bg" value="#111111"></div>
-            <div class="color-picker-row"><span>Колір карток:</span><input type="color" id="cp-card" value="#1c1c1c"></div>
-            <div class="color-picker-row"><span>Неоновий акцент:</span><input type="color" id="cp-accent" value="#00ffcc"></div>
-            <div class="color-picker-row"><span>Головний текст:</span><input type="color" id="cp-text" value="#ffffff"></div>
-            <button class="btn-apply-skin" id="btn-apply-skin">✓ ЗБЕРЕГТИ ТА СХОВАТИ</button>
-        </div>
-
-        <!-- Екран -->
-        <div class="screen">
-            <div class="station-title" id="status">ОБЕРІТЬ СТАНЦІЮ</div>
-            <div class="screen-middle-row">
-                <div class="spectrum-side" id="left-spectrum"></div>
-                <div class="screen-info-center">
-                    <div id="screen-logo-container">
-                        <div class="station-logo">📻</div>
-                    </div>
-                </div>
-                <div class="spectrum-side" id="right-spectrum"></div>
-            </div>
-        </div>
-        
-        <div class="controls-grid">
-            <button class="btn-ctrl" id="prev-btn">⏮ НАЗАД</button>
-            <button class="btn-ctrl btn-stop" id="stop-btn">■ СТОП</button>
-            <button class="btn-ctrl" id="next-btn">ВПЕРЕД ⏭</button>
-        </div>
-
-        <div class="vol-box">
-            <label>ГУЧНІСТЬ</label>
-            <input type="range" id="volume-slider" min="0" max="100" value="70">
-        </div>
-
-        <h3>Список радіостанцій</h3>
-        <div class="playlist-grid" id="playlist"></div>
-
-        <h3 class="collapsible-header" id="form-toggle-header">
-            <span id="form-heading">Додати станцію</span>
-            <span class="arrow" id="form-arrow">▼ Згорнути</span>
-        </h3>
-        <div class="add-box" id="add-box-content">
-            <input type="text" id="custom-name" placeholder="Назва станції">
-            <input type="url" id="custom-url" placeholder="URL потоку (https://...)">
-            <input type="url" id="custom-logo" placeholder="URL логотипу (необов'язково)">
-            <div class="btn-row">
-                <button class="btn-add" id="add-btn">+ ДОДАТИ СТАНЦІЮ</button>
-                <button class="btn-cancel-edit" id="cancel-edit-btn">СКАСУВАТИ</button>
-            </div>
-        </div>
-
-        <h3>Резервне копіювання списку</h3>
-        <div class="io-box">
-            <button class="btn-action" id="export-btn">💾 Експорт в M3U</button>
-            <button class="btn-action" id="import-btn">📂 Імпорт (M3U / JSON)</button>
-            <input type="file" id="import-file-input" accept=".m3u,.m3u8,.json" style="display: none;">
-        </div>
+<body>
+  <div class="app">
+    <div class="panel top-bar">
+      <div class="top-label">INTERNET RADIO</div>
+      <div class="controls-right">
+        <select id="themeSelect"></select>
+        <button id="btnOpenListEditor" class="edit-pencil" type="button" aria-label="Редактор списку"><span>✎</span></button>
+      </div>
     </div>
 
-    <div id="toast"></div>
-    <audio id="audio-player" preload="auto" playsinline webkit-playsinline></audio>
+    <div class="panel screen">
+      <div id="statusLabel" class="station-title">ОБЕРІТЬ СТАНЦІЮ</div>
+      <div class="spec-row">
+        <div class="spectrum-side" id="left-spectrum"></div>
+        <div id="screenLogo" class="logo-box">📻</div>
+        <div class="spectrum-side" id="right-spectrum"></div>
+      </div>
+      <div id="audioHint" class="hint-text"></div>
+    </div>
 
-    <script>
-        const COLS_COUNT = 4; 
-        const ROWS_COUNT = 6; 
-        
-        const leftSpectrumEl = document.getElementById('left-spectrum');
-        const rightSpectrumEl = document.getElementById('right-spectrum');
-        const leftCols = [];
-        const rightCols = [];
+    <div class="transport-row">
+      <button id="btnPrev" type="button" aria-label="Назад">⏮</button>
+      <button id="btnStop" class="btn-stop" type="button" aria-label="Стоп">■</button>
+      <button id="btnNext" type="button" aria-label="Вперед">⏭</button>
+    </div>
 
-        function createPixelSpectrum(container, colsArray) {
-            for (let c = 0; c < COLS_COUNT; c++) {
-                const colEl = document.createElement('div');
-                colEl.className = 'spectrum-col';
-                const pixels = [];
-                for (let r = 0; r < ROWS_COUNT; r++) {
-                    const px = document.createElement('div');
-                    px.className = `spectrum-pixel row-${r}`;
-                    colEl.appendChild(px);
-                    pixels.push(px);
-                }
-                container.appendChild(colEl);
-                colsArray.push(pixels);
-            }
+    <div class="panel vol-row">
+      <span class="vol-dot"></span>
+      <input id="volSlider" type="range" min="0" max="100" value="70" aria-label="Гучність" />
+    </div>
+
+    <div class="section-title">СПИСОК РАДІОСТАНЦІЙ</div>
+    <div id="stationsScroll" class="stations-scroll">
+      <div id="stationsGrid" class="stations-grid"></div>
+    </div>
+
+    <div class="footer-actions">
+      <button id="btnAddStation" type="button" aria-label="Додати станцію">＋</button>
+      <button id="btnExportM3U" type="button" aria-label="Експорт M3U">⇪</button>
+      <button id="btnImportFile" type="button" aria-label="Імпорт M3U або JSON">⇬</button>
+      <input id="fileInput" type="file" accept=".m3u,.m3u8,.json,application/json" style="display:none" />
+    </div>
+  </div>
+
+  <!-- Окремий редактор переліку станцій (додавання, редагування, видалення, порядок, обране) -->
+  <div id="listEditorModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="editorTitle" class="modal-title">ПЕРЕЛІК СТАНЦІЙ</div>
+        <button id="btnCloseListEditor" class="btn-stop icon-action-btn" type="button" aria-label="Закрити">✕</button>
+      </div>
+
+      <div class="form-col">
+        <input id="inpName" type="text" placeholder="Назва станції" />
+        <input id="inpUrl" type="text" placeholder="URL потоку (https://...)" />
+        <input id="inpLogo" type="text" placeholder="URL логотипу" />
+      </div>
+
+      <div class="modal-row">
+        <button id="btnSaveStation" type="button" aria-label="Зберегти">✓</button>
+        <button id="btnClearForm" class="btn-stop" type="button" aria-label="Очистити">↺</button>
+      </div>
+
+      <div id="editorList" class="editor-list"></div>
+    </div>
+  </div>
+
+  <audio id="audioEl" preload="none" playsinline webkit-playsinline></audio>
+
+  <script>
+    const STORAGE_KEY = "internet_radio_pro_web_v13";
+
+    const THEMES = {
+      "Retro Amber": {
+        bg: "#0e0e0e", card: "#1b1a18", border: "#2d2a26", input: "#141312",
+        accent: "#f59e0b", text: "#f3f4f6", muted: "#9ca3af",
+        stopBg: "#361417", stopBorder: "#7f1d1d", stopFg: "#f87171"
+      },
+      "Cyberpunk": {
+        bg: "#0d0d0d", card: "#161616", border: "#262626", input: "#111111",
+        accent: "#00ff88", text: "#ffffff", muted: "#888888",
+        stopBg: "#2a1113", stopBorder: "#7f1d1d", stopFg: "#ff4d4d"
+      },
+      "Synthwave": {
+        bg: "#16072b", card: "#23103f", border: "#3b1c69", input: "#110522",
+        accent: "#ff007f", text: "#e0f7ff", muted: "#b182e6",
+        stopBg: "#4a0d2e", stopBorder: "#9d174d", stopFg: "#ff55aa"
+      },
+      "OLED Blue": {
+        bg: "#000000", card: "#101216", border: "#22262e", input: "#0b0d10",
+        accent: "#3b82f6", text: "#f3f4f6", muted: "#6b7280",
+        stopBg: "#241114", stopBorder: "#7f1d1d", stopFg: "#ef4444"
+      },
+      "OLED BLACK": {
+        bg: "#000000", card: "#090909", border: "#1c1c1c", input: "#050505",
+        accent: "#e5e7eb", text: "#f9fafb", muted: "#71717a",
+        stopBg: "#220d10", stopBorder: "#7f1d1d", stopFg: "#f87171"
+      },
+      "DEEP OCEAN": {
+        bg: "#040d18", card: "#0a192c", border: "#153052", input: "#061120",
+        accent: "#0ea5e9", text: "#e0f2fe", muted: "#60a5fa",
+        stopBg: "#261018", stopBorder: "#831843", stopFg: "#fb7185"
+      },
+      "GOLD": {
+        bg: "#120e05", card: "#1f1809", border: "#3a2c10", input: "#0d0a03",
+        accent: "#eab308", text: "#fef9c3", muted: "#ca8a04",
+        stopBg: "#331214", stopBorder: "#7f1d1d", stopFg: "#f87171"
+      },
+      "Matrix": {
+        bg: "#030c05", card: "#091a0d", border: "#15361d", input: "#051007",
+        accent: "#22c55e", text: "#dcfce7", muted: "#6ee7b7",
+        stopBg: "#241111", stopBorder: "#7f1d1d", stopFg: "#f87171"
+      },
+      "Ocean": {
+        bg: "#06101c", card: "#0e1d30", border: "#1c3554", input: "#091422",
+        accent: "#38bdf8", text: "#e0f2fe", muted: "#7dd3fc",
+        stopBg: "#2a1113", stopBorder: "#7f1d1d", stopFg: "#ff4d4d"
+      }
+    };
+
+    const DEFAULT_STATIONS = [
+      { name: "Радіо ТРЕК", stream: "https://cast.radiotrek.rv.ua:8433/MP3_128", logo: "https://slukhay.com/uploads/2026/3/9/05be7ad9-6e41-4bcd-82f9-680db9802a8e.jpg?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Шлягер ФМ", stream: "https://cast.brg.ua/shanson_main_public_mp3_hq", logo: "https://slukhay.com/uploads/2025/6/26/84ac3186-255b-4331-a289-7c48923dc1f4.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Перець ФМ", stream: "https://radio.perec.fm/radio-stilnoe?npa=1", logo: "https://slukhay.com/uploads/2025/6/26/c3faf022-3c69-4ab1-a18b-31cef76465fe.jpg?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Orange Radio Ukraine", stream: "https://stream.zeno.fm/5ez2dnpgixktv", logo: "https://cdn.radoxo.com/images/ukraine/orange-radio-ukraine.webp?v=1791194402" },
+      { name: "Радіо ЗАБАВА", stream: "https://lux.radio.tvstitch.com/radio-zabava-sd?npa=1", logo: "https://slukhay.com/uploads/2026/5/21/c6b6edf7-94cf-436c-9c05-c32584460bc3.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Люкс ФМ", stream: "https://lux.radio.tvstitch.com/kyiv/lux_adv_sd?npa=1", logo: "https://slukhay.com/uploads/2025/9/16/357f0be7-4ecf-4a44-a3c2-656e8b0224dd.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Люкс ФМ - Анекдот", stream: "https://lux.radio.tvstitch.com/lux-fm-anekdot", logo: "https://slukhay.com/uploads/2026/10/1/f14ea17c-12ed-423c-bbfa-9acb2dce55b1.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Люкс ФМ - Сучасні хіти", stream: "https://icecast.luxnet.ua/suchasni-hiti-sd?npa=1", logo: "https://slukhay.com/uploads/2026/2/3/a1200b2f-4914-4430-81cf-d6d4b6bf6f73.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Люкс ФМ - Тільки люкс хіти", stream: "https://lux.radio.tvstitch.com/tilky-hity-sd?npa=1", logo: "https://slukhay.com/uploads/2026/6/22/e690a727-199f-4112-bab8-8711fedb98fc.jpeg?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Люкс ФМ - Українські хіти", stream: "https://icecast.luxnet.ua/ukrayinski-hiti-sd?npa=1", logo: "https://slukhay.com/uploads/2026/2/3/0e404084-9364-4afb-a3ee-709d3ea0fcae.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Люкс ФМ - Romantic", stream: "https://lux.radio.tvstitch.com/lux-fm-romantic-sd?npa=1", logo: "https://slukhay.com/uploads/2026/6/9/13581b85-d113-45fa-8784-12c11c3640b7.jpeg?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Люкс ФМ - Chill & Relax", stream: "https://icecast.luxnet.ua/chill-sd", logo: "https://slukhay.com/uploads/2026/2/3/0fc2953e-4564-4e15-8368-4600ac738071.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Люкс ФМ - Золоті хіти", stream: "https://lux.radio.tvstitch.com/zoloti-hiti-sd?npa=1", logo: "https://slukhay.com/uploads/2026/2/3/17d5d5ad-928a-4dc1-aed5-f86babdea9b4.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Люкс ФМ - SPORT", stream: "https://lux.radio.tvstitch.com/lux-fm-sport-sd?npa=1", logo: "https://slukhay.com/uploads/2026/6/8/6e3b3fe4-de03-451a-b56f-78795766c2eb.jpeg?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Люкс ФМ - Ibiza", stream: "https://lux.radio.tvstitch.com/lux-fm-ibiza-sd?npa=1", logo: "https://slukhay.com/uploads/2026/6/9/38d01b18-6bb6-4e12-8ef5-78aa575df4be.jpeg?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Люкс ФМ - DANCE", stream: "https://lux.radio.tvstitch.com/dance-fm-sd?npa=1", logo: "https://slukhay.com/uploads/2026/6/5/963f96f1-039c-4bdd-b2af-8d64975f8123.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Максимум", stream: "https://lux.radio.tvstitch.com/kyiv/max_adv_sd?npa=1", logo: "https://slukhay.com/uploads/2025/6/26/917d6303-c472-47ee-bf53-55b79e65dc48.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "ХІТ ФМ", stream: "https://tavr.tvstitch.com/HitFM?npa=1", logo: "https://slukhay.com/uploads/2026/4/22/9f130198-c035-4576-9975-6d84ecbd3d6f.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Авторадіо", stream: "https://cast.mediaonline.net.ua/avtoradio", logo: "https://slukhay.com/uploads/2025/6/26/d77c72e5-1065-4ed0-9b50-2191604e8f12.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо Dance FM", stream: "https://lux.radio.tvstitch.com/dance-fm-sd?npa=1", logo: "https://slukhay.com/uploads/2026/7/24/7ad86781-535a-40b0-99f5-0d673a79618e.jpeg?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо KISS FM Ukraine", stream: "https://tavr.tvstitch.com/KissFM", logo: "https://cdn.radoxo.com/images/ukraine/kiss-fm.webp?v=1794000387" },
+      { name: "Радіо NRJ Україна", stream: "https://cast.mediaonline.net.ua/nrj320?npa=1", logo: "https://slukhay.com/uploads/2025/6/26/343ef862-dbc0-4e2f-a632-a07aa40dcdeb.jpg?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Наше Радіо", stream: "https://online.nasheradio.ua/NasheRadio?npa=1", logo: "https://slukhay.com/uploads/2026/4/22/d48faa63-6c85-484d-af27-e6c67d6cd611.png?w=256&h=256&fit=cover&output=webp&q=85" },
+      { name: "Радіо МЕЛОДІЯ", stream: "https://tavr.tvstitch.com/MelodiaFM?npa=1", logo: "https://slukhay.com/uploads/2026/4/22/1c819463-dc47-4f00-8356-dfa0d5349e32.png?w=256&h=256&fit=cover&output=webp&q=85" }
+    ];
+
+    function initTelegramWebApp() {
+      try {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (!tg) return;
+        tg.ready();
+        if (typeof tg.expand === "function") {
+          tg.expand();
         }
+      } catch {}
+    }
 
-        createPixelSpectrum(leftSpectrumEl, leftCols);
-        createPixelSpectrum(rightSpectrumEl, rightCols);
+    initTelegramWebApp();
 
-        const formToggleHeader = document.getElementById('form-toggle-header');
-        const addBoxContent = document.getElementById('add-box-content');
-        const formArrow = document.getElementById('form-arrow');
-
-        function toggleForm(e) {
-            e.preventDefault();
-            addBoxContent.classList.toggle('collapsed');
-            if (addBoxContent.classList.contains('collapsed')) {
-                formArrow.innerText = '▲ Розгорнути';
-            } else {
-                formArrow.innerText = '▼ Згорнути';
-            }
+    function loadState() {
+      const fallback = {
+        theme: "Retro Amber",
+        volume: 70,
+        favorites: [],
+        stations: DEFAULT_STATIONS.map((s) => ({ ...s }))
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        const merged = { ...fallback, ...parsed };
+        if (!Array.isArray(merged.stations) || merged.stations.length === 0) {
+          merged.stations = DEFAULT_STATIONS.map((s) => ({ ...s }));
         }
-
-        formToggleHeader.addEventListener('click', toggleForm);
-        formToggleHeader.addEventListener('touchend', toggleForm);
-
-        const customEditor = document.getElementById('custom-editor');
-        const screenLogoContainer = document.getElementById('screen-logo-container');
-        const btnApplySkin = document.getElementById('btn-apply-skin');
-
-        const availableThemes = [
-            "cyberpunk", "synthwave", "oled", "retro", "matrix", 
-            "ocean", "sunset", "light", "cyber-gold", "emerald-glass", 
-            "purple-haze", "crimson-blood"
-        ];
-
-        const defaultStations = [
-            { name: "Радіо ТРЕК", stream: "https://cast.radiotrek.rv.ua:8433/MP3_128", logo: "https://slukhay.com/uploads/2026/3/9/05be7ad9-6e41-4bcd-82f9-680db9802a8e.jpg?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Шлягер ФМ", stream: "https://cast.brg.ua/shanson_main_public_mp3_hq", logo: "https://slukhay.com/uploads/2025/6/26/84ac3186-255b-4331-a289-7c48923dc1f4.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Перець ФМ", stream: "https://radio.perec.fm/radio-stilnoe?npa=1", logo: "https://slukhay.com/uploads/2025/6/26/c3faf022-3c69-4ab1-a18b-31cef76465fe.jpg?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Orange Radio Ukraine", stream: "https://stream.zeno.fm/5ez2dnpgixktv", logo: "https://cdn.radoxo.com/images/ukraine/orange-radio-ukraine.webp?v=1791194402" },
-            { name: "Радіо ЗАБАВА", stream: "https://lux.radio.tvstitch.com/radio-zabava-sd?npa=1", logo: "https://slukhay.com/uploads/2026/5/21/c6b6edf7-94cf-436c-9c05-c32584460bc3.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Люкс ФМ", stream: "https://lux.radio.tvstitch.com/kyiv/lux_adv_sd?npa=1", logo: "https://slukhay.com/uploads/2025/9/16/357f0be7-4ecf-4a44-a3c2-656e8b0224dd.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Люкс ФМ", stream: "https://lux.radio.tvstitch.com/lux-fm-anekdot", logo: "https://slukhay.com/uploads/2026/10/1/f14ea17c-12ed-423c-bbfa-9acb2dce55b1.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Люкс ФМ - Сучасні хіти", stream: "https://icecast.luxnet.ua/suchasni-hiti-sd?npa=1", logo: "https://slukhay.com/uploads/2026/2/3/a1200b2f-4914-4430-81cf-d6d4b6bf6f73.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Люкс ФМ - Тільки люкс хіти", stream: "https://lux.radio.tvstitch.com/tilky-hity-sd?npa=1", logo: "https://slukhay.com/uploads/2026/6/22/e690a727-199f-4112-bab8-8711fedb98fc.jpeg?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Люкс ФМ - Українські хіти", stream: "https://icecast.luxnet.ua/ukrayinski-hiti-sd?npa=1", logo: "https://slukhay.com/uploads/2026/2/3/0e404084-9364-4afb-a3ee-709d3ea0fcae.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Люкс ФМ - Romantic", stream: "https://lux.radio.tvstitch.com/lux-fm-romantic-sd?npa=1", logo: "https://slukhay.com/uploads/2026/6/9/13581b85-d113-45fa-8784-12c11c3640b7.jpeg?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Люкс ФМ - Chill & Relax", stream: "https://icecast.luxnet.ua/chill-sd", logo: "https://slukhay.com/uploads/2026/2/3/0fc2953e-4564-4e15-8368-4600ac738071.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Люкс ФМ - Золоті хіти", stream: "https://lux.radio.tvstitch.com/zoloti-hiti-sd?npa=1", logo: "https://slukhay.com/uploads/2026/2/3/17d5d5ad-928a-4dc1-aed5-f86babdea9b4.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Люкс ФМ - SPORT", stream: "https://lux.radio.tvstitch.com/lux-fm-sport-sd?npa=1", logo: "https://slukhay.com/uploads/2026/6/8/6e3b3fe4-de03-451a-b56f-78795766c2eb.jpeg?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Люкс ФМ - Ibiza", stream: "https://lux.radio.tvstitch.com/lux-fm-ibiza-sd?npa=1", logo: "https://slukhay.com/uploads/2026/6/9/38d01b18-6bb6-4e12-8ef5-78aa575df4be.jpeg?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Люкс ФМ - DANCE", stream: "https://lux.radio.tvstitch.com/dance-fm-sd?npa=1", logo: "https://slukhay.com/uploads/2026/6/5/963f96f1-039c-4bdd-b2af-8d64975f8123.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Максимум", stream: "https://lux.radio.tvstitch.com/kyiv/max_adv_sd?npa=1", logo: "https://slukhay.com/uploads/2025/6/26/917d6303-c472-47ee-bf53-55b79e65dc48.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "ХІТ ФМ", stream: "https://tavr.tvstitch.com/HitFM?npa=1", logo: "https://slukhay.com/uploads/2026/4/22/9f130198-c035-4576-9975-6d84ecbd3d6f.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Авторадіо", stream: "https://cast.mediaonline.net.ua/avtoradio", logo: "https://slukhay.com/uploads/2025/6/26/d77c72e5-1065-4ed0-9b50-2191604e8f12.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Radio Прищепкін TOP40 UA", stream: "https://aac.prischepkin.com:8443/radio?npa=1", logo: "https://slukhay.com/uploads/2026/3/18/955f4d5f-7fe9-4819-be5c-2c238a691564.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо Dance FM", stream: "https://lux.radio.tvstitch.com/dance-fm-sd?npa=1", logo: "https://slukhay.com/uploads/2026/7/24/7ad86781-535a-40b0-99f5-0d673a79618e.jpeg?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо FITNESS FM", stream: "https://lux.radio.tvstitch.com/fitness-fm-sd?npa=1", logo: "https://slukhay.com/uploads/2026/2/10/ff2ae5a4-7b52-42a0-8722-7f418062b840.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо KISS FM Ukraine", stream: "https://tavr.tvstitch.com/KissFM", logo: "https://cdn.radoxo.com/images/ukraine/kiss-fm.webp?v=1794000387" },
-            { name: "Радіо NRJ Україна", stream: "https://cast.mediaonline.net.ua/nrj320?npa=1", logo: "https://slukhay.com/uploads/2025/6/26/343ef862-dbc0-4e2f-a632-a07aa40dcdeb.jpg?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Наше Радіо", stream: "https://online.nasheradio.ua/NasheRadio?npa=1", logo: "https://slukhay.com/uploads/2026/4/22/d48faa63-6c85-484d-af27-e6c67d6cd611.png?w=256&h=256&fit=cover&output=webp&q=85" },
-            { name: "Радіо МЕЛОДІЯ", stream: "https://tavr.tvstitch.com/MelodiaFM?npa=1", logo: "https://slukhay.com/uploads/2026/4/22/1c819463-dc47-4f00-8356-dfa0d5349e32.png?w=256&h=256&fit=cover&output=webp&q=85" }
-        ];
-
-        let customStations = JSON.parse(localStorage.getItem('custom_radio_stations')) || [];
-        let favorites = JSON.parse(localStorage.getItem('fav_radio_stations')) || [];
-        
-        let stationsList = [];
-        let savedOrder = JSON.parse(localStorage.getItem('radio_stations_order'));
-        
-        let allAvailableMap = new Map();
-        [...defaultStations, ...customStations].forEach(s => {
-            if (s && s.stream) allAvailableMap.set(s.stream, s);
-        });
-
-        if (savedOrder && savedOrder.length > 0) {
-            defaultStations.forEach(defS => {
-                if (allAvailableMap.has(defS.stream)) {
-                    stationsList.push(allAvailableMap.get(defS.stream));
-                    allAvailableMap.delete(defS.stream);
-                }
-            });
-
-            savedOrder.forEach(s => {
-                if (s && s.stream && allAvailableMap.has(s.stream)) {
-                    stationsList.push(allAvailableMap.get(s.stream));
-                    allAvailableMap.delete(s.stream);
-                }
-            });
-
-            allAvailableMap.forEach(s => stationsList.push(s));
-        } else {
-            stationsList = [...defaultStations, ...customStations];
+        if (!Array.isArray(merged.favorites)) {
+          merged.favorites = [];
         }
-        
-        if (stationsList.length === 0) {
-            stationsList = [...defaultStations];
+        return merged;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let state = loadState();
+    let currentIndex = -1;
+    let isPlaying = false;
+    let editIndex = null;
+    let spectrumInterval = null;
+
+    const COLS_COUNT = 4;
+    const ROWS_COUNT = 6;
+    const leftSpectrumEl = document.getElementById("left-spectrum");
+    const rightSpectrumEl = document.getElementById("right-spectrum");
+    const leftCols = [];
+    const rightCols = [];
+
+    function createPixelSpectrum(container, colsArray) {
+      for (let c = 0; c < COLS_COUNT; c++) {
+        const colEl = document.createElement("div");
+        colEl.className = "spectrum-col";
+        const pixels = [];
+        for (let r = 0; r < ROWS_COUNT; r++) {
+          const px = document.createElement("div");
+          px.className = `spectrum-pixel row-${r}`;
+          colEl.appendChild(px);
+          pixels.push(px);
         }
+        container.appendChild(colEl);
+        colsArray.push(pixels);
+      }
+    }
 
-        localStorage.setItem('radio_stations_order', JSON.stringify(stationsList));
+    createPixelSpectrum(leftSpectrumEl, leftCols);
+    createPixelSpectrum(rightSpectrumEl, rightCols);
 
-        let currentIndex = -1;
-        let isPlaying = false;
-        let spectrumInterval = null;
-        let editingOriginalStream = null;
+    const audioEl = document.getElementById("audioEl");
+    const themeSelect = document.getElementById("themeSelect");
+    const statusLabel = document.getElementById("statusLabel");
+    const screenLogo = document.getElementById("screenLogo");
+    const audioHint = document.getElementById("audioHint");
+    const volSlider = document.getElementById("volSlider");
+    const stationsGrid = document.getElementById("stationsGrid");
 
-        const player = document.getElementById('audio-player');
-        const statusText = document.getElementById('status');
-        const volumeSlider = document.getElementById('volume-slider');
-        const stopButton = document.getElementById('stop-btn');
-        const prevButton = document.getElementById('prev-btn');
-        const nextButton = document.getElementById('next-btn');
-        const playlistContainer = document.getElementById('playlist');
-        const addBtn = document.getElementById('add-btn');
-        const cancelEditBtn = document.getElementById('cancel-edit-btn');
-        const formHeading = document.getElementById('form-heading');
-        const themeSelect = document.getElementById('theme-select');
-
-        const inputName = document.getElementById('custom-name');
-        const inputUrl = document.getElementById('custom-url');
-        const inputLogo = document.getElementById('custom-logo');
-
-        const cpBg = document.getElementById('cp-bg');
-        const cpCard = document.getElementById('cp-card');
-        const cpAccent = document.getElementById('cp-accent');
-        const cpText = document.getElementById('cp-text');
-
-        function hexToRgba(hex, alpha) {
-            let c = hex.replace('#', '');
-            if (c.length === 3) c = c.split('').map(x => x + x).join('');
-            let num = parseInt(c, 16);
-            return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
+    function updateMediaSession(station, playbackState = "none") {
+      if (!("mediaSession" in navigator)) return;
+      try {
+        navigator.mediaSession.playbackState = playbackState;
+        if (!station) {
+          navigator.mediaSession.metadata = null;
+          return;
         }
-
-        function applyCustomColors(bg, card, accent, text) {
-            const root = document.documentElement.style;
-            root.setProperty('--bg-main', bg);
-            root.setProperty('--bg-card', card);
-            root.setProperty('--bg-input', bg);
-            root.setProperty('--accent', accent);
-            root.setProperty('--accent-glow', hexToRgba(accent, 0.3));
-            root.setProperty('--accent-soft', hexToRgba(accent, 0.15));
-            root.setProperty('--text-main', text);
-            root.setProperty('--text-muted', text);
-            root.setProperty('--border-color', hexToRgba(accent, 0.3));
+        if (typeof MediaMetadata !== "undefined") {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: station.name || "INTERNET RADIO PRO",
+            artist: "Інтернет Радіо",
+            album: "Live Stream",
+            artwork: station.logo
+              ? [{ src: station.logo, sizes: "512x512", type: "image/jpeg" }]
+              : []
+          });
         }
-
-        function loadCustomSettings() {
-            const settings = JSON.parse(localStorage.getItem('radio_custom_skin')) || {
-                bg: '#111111', card: '#1c1c1c', accent: '#00ffcc', text: '#ffffff'
-            };
-            cpBg.value = settings.bg;
-            cpCard.value = settings.card;
-            cpAccent.value = settings.accent;
-            cpText.value = settings.text;
-            applyCustomColors(settings.bg, settings.card, settings.accent, settings.text);
-        }
-
-        function saveCustomSettings() {
-            const settings = {
-                bg: cpBg.value, card: cpCard.value, accent: cpAccent.value, text: cpText.value
-            };
-            localStorage.setItem('radio_custom_skin', JSON.stringify(settings));
-            applyCustomColors(settings.bg, settings.card, settings.accent, settings.text);
-        }
-
-        [cpBg, cpCard, cpAccent, cpText].forEach(el => {
-            el.addEventListener('input', saveCustomSettings);
-        });
-
-        btnApplySkin.addEventListener('click', () => {
-            saveCustomSettings();
-            customEditor.classList.remove('active');
-            showToast("Скін збережено!");
-        });
-
-        function applyTheme(themeName) {
-            if (themeName === 'random') {
-                customEditor.classList.remove('active');
-                const randomTheme = availableThemes[Math.floor(Math.random() * availableThemes.length)];
-                document.body.setAttribute('data-theme', randomTheme);
-            } else if (themeName === 'custom') {
-                customEditor.classList.add('active');
-                document.body.setAttribute('data-theme', 'custom');
-                loadCustomSettings();
-            } else {
-                customEditor.classList.remove('active');
-                document.body.setAttribute('data-theme', themeName);
-            }
-        }
-
-        let savedTheme = localStorage.getItem('radio_skin') || 'cyberpunk';
-        if (savedTheme === 'cassette') savedTheme = 'cyberpunk';
-        themeSelect.value = savedTheme;
-        applyTheme(savedTheme);
-
-        themeSelect.addEventListener('change', (e) => {
-            const val = e.target.value;
-            localStorage.setItem('radio_skin', val);
-            applyTheme(val);
-        });
-
-        const savedVolume = localStorage.getItem('radio_volume');
-        if (savedVolume !== null) {
-            volumeSlider.value = savedVolume;
-            player.volume = savedVolume / 100;
-        }
-
-        volumeSlider.addEventListener('input', function() {
-            player.volume = this.value / 100;
-            localStorage.setItem('radio_volume', this.value);
-        });
-
-        function startSpectrumAnimation() {
-            if (spectrumInterval) return;
-
-            spectrumInterval = setInterval(() => {
-                if (!isPlaying || player.paused) {
-                    stopSpectrumAnimation();
-                    return;
-                }
-
-                updateHighCols(leftCols);
-                updateHighCols(rightCols);
-            }, 85);
-        }
-
-        function updateHighCols(cols) {
-            cols.forEach((pixels) => {
-                let activeRows = Math.floor(Math.random() * ROWS_COUNT) + 1;
-                pixels.forEach((px, rIndex) => {
-                    if (rIndex < activeRows) px.classList.add('lit');
-                    else px.classList.remove('lit');
-                });
-            });
-        }
-
-        function stopSpectrumAnimation() {
-            if (spectrumInterval) {
-                clearInterval(spectrumInterval);
-                spectrumInterval = null;
-            }
-            [...leftCols, ...rightCols].forEach(pixels => {
-                pixels.forEach((px, rIndex) => {
-                    if (rIndex === 0) px.classList.add('lit');
-                    else px.classList.remove('lit');
-                });
-            });
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.innerText = message;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2000);
-        }
-
-        function toggleFavorite(streamUrl, event) {
-            event.stopPropagation();
-            if (favorites.includes(streamUrl)) {
-                favorites = favorites.filter(url => url !== streamUrl);
-            } else {
-                favorites.push(streamUrl);
-            }
-            localStorage.setItem('fav_radio_stations', JSON.stringify(favorites));
-            renderPlaylist();
-        }
-
-        function renderPlaylist() {
-            playlistContainer.innerHTML = '';
-            stationsList.forEach((station, index) => {
-                const tile = document.createElement('div');
-                const isActive = index === currentIndex;
-                tile.className = 'station-tile' + (isActive ? ' active' : '');
-                
-                const isFav = favorites.includes(station.stream);
-                const isCustom = customStations.some(s => s.stream === station.stream);
-
-                const logoMarkup = station.logo 
-                    ? `<img src="${station.logo}" onerror="this.outerHTML='📻'">`
-                    : `📻`;
-
-                tile.innerHTML = `
-                    <span class="tile-fav ${isFav ? 'active' : ''}">★</span>
-                    ${isCustom ? `
-                        <div class="tile-actions">
-                            <span class="tile-btn btn-edit" title="Редагувати">✏️</span>
-                            <span class="tile-btn btn-del" title="Видалити">✖</span>
-                        </div>
-                    ` : ''}
-                    <div class="tile-logo">${logoMarkup}</div>
-                    <div class="tile-name">${station.name}</div>
-                    ${isActive ? `<div class="tile-playing-icon">🔊 СЛУХАЄМО</div>` : ''}
-                `;
-
-                const favBtn = tile.querySelector('.tile-fav');
-                favBtn.addEventListener('click', (e) => toggleFavorite(station.stream, e));
-
-                if (isCustom) {
-                    const editBtn = tile.querySelector('.btn-edit');
-                    const delBtn = tile.querySelector('.btn-del');
-                    
-                    editBtn.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        startEditStation(station.stream);
-                    });
-                    
-                    delBtn.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        deleteCustomStation(station.stream);
-                    });
-                }
-
-                tile.addEventListener('click', () => {
-                    playStation(index);
-                });
-                
-                playlistContainer.appendChild(tile);
-            });
-        }
-
-        function updateDisplayVisuals(station) {
-            if (station && station.logo) {
-                screenLogoContainer.innerHTML = `<img src="${station.logo}" class="station-logo" onerror="this.parentElement.innerHTML='<div class=\\'station-logo\\'>📻</div>'">`;
-            } else {
-                screenLogoContainer.innerHTML = `<div class="station-logo">📻</div>`;
-            }
-        }
-
-        function updateMediaSession(station) {
-            if ('mediaSession' in navigator) {
-                navigator.mediaSession.metadata = new MediaMetadata({
-                    title: station ? station.name : "INTERNET RADIO PRO",
-                    artist: "Інтернет Радіо",
-                    album: "Live Stream",
-                    artwork: station && station.logo ? [{ src: station.logo, sizes: '512x512', type: 'image/jpeg' }] : []
-                });
-
-                try {
-                    navigator.mediaSession.setActionHandler('previoustrack', () => handlePrev(new Event('click')));
-                    navigator.mediaSession.setActionHandler('nexttrack', () => handleNext(new Event('click')));
-                    navigator.mediaSession.setActionHandler('seekbackward', () => handlePrev(new Event('click')));
-                    navigator.mediaSession.setActionHandler('seekforward', () => handleNext(new Event('click')));
-                    navigator.mediaSession.setActionHandler('play', () => {
-                        player.play();
-                        isPlaying = true;
-                        startSpectrumAnimation();
-                    });
-                    navigator.mediaSession.setActionHandler('pause', () => {
-                        player.pause();
-                        isPlaying = false;
-                        stopSpectrumAnimation();
-                    });
-                } catch (e) {
-                    console.log("MediaSession error", e);
-                }
-            }
-        }
-
-        function playStation(index) {
-            if (index < 0 || index >= stationsList.length) return;
-
-            currentIndex = index;
-            const station = stationsList[currentIndex];
-
-            if (themeSelect.value === 'random') {
-                applyTheme('random');
-            }
-
-            renderPlaylist();
-            statusText.innerText = station.name.toUpperCase();
-
-            updateDisplayVisuals(station);
-            updateMediaSession(station);
-
-            player.pause();
-            player.src = station.stream;
-            player.load();
-
+        navigator.mediaSession.setActionHandler("previoustrack", () => prevStation());
+        navigator.mediaSession.setActionHandler("nexttrack", () => nextStation());
+        navigator.mediaSession.setActionHandler("seekbackward", () => prevStation());
+        navigator.mediaSession.setActionHandler("seekforward", () => nextStation());
+        navigator.mediaSession.setActionHandler("play", async () => {
+          if (currentIndex >= 0 && state.stations[currentIndex]) {
             isPlaying = true;
-            stopSpectrumAnimation();
+            try {
+              await audioEl.play();
+              navigator.mediaSession.playbackState = "playing";
+              startSpectrumAnimation();
+              renderStations();
+            } catch {
+              playStation(currentIndex);
+            }
+          } else if (state.stations.length > 0) {
+            playStation(0);
+          }
+        });
+        navigator.mediaSession.setActionHandler("pause", () => {
+          audioEl.pause();
+          isPlaying = false;
+          navigator.mediaSession.playbackState = "paused";
+          stopSpectrumAnimation();
+          renderStations();
+        });
+      } catch {}
+    }
 
-            player.play().then(() => {
-                startSpectrumAnimation();
-            }).catch(() => {
-                statusText.innerText = "ПОМИЛКА ПОТОКУ";
-                isPlaying = false;
-                stopSpectrumAnimation();
-            });
+    function updateHighCols(cols) {
+      cols.forEach((pixels) => {
+        const activeRows = Math.floor(Math.random() * ROWS_COUNT) + 1;
+        pixels.forEach((px, rIndex) => {
+          if (rIndex < activeRows) px.classList.add("lit");
+          else px.classList.remove("lit");
+        });
+      });
+    }
+
+    function startSpectrumAnimation() {
+      if (spectrumInterval) return;
+      spectrumInterval = setInterval(() => {
+        if (!isPlaying || audioEl.paused || audioEl.volume <= 0) {
+          stopSpectrumAnimation();
+          return;
+        }
+        updateHighCols(leftCols);
+        updateHighCols(rightCols);
+      }, 85);
+    }
+
+    function stopSpectrumAnimation() {
+      if (spectrumInterval) {
+        clearInterval(spectrumInterval);
+        spectrumInterval = null;
+      }
+      [...leftCols, ...rightCols].forEach((pixels) => {
+        pixels.forEach((px, rIndex) => {
+          if (rIndex === 0) px.classList.add("lit");
+          else px.classList.remove("lit");
+        });
+      });
+    }
+
+    stopSpectrumAnimation();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function applyTheme(themeName, persist = true) {
+      const names = Object.keys(THEMES);
+      const chosenName = themeName === "Random"
+        ? names[Math.floor(Math.random() * names.length)]
+        : (THEMES[themeName] ? themeName : "Retro Amber");
+      const pal = THEMES[chosenName];
+
+      const root = document.documentElement.style;
+      root.setProperty("--bg", pal.bg);
+      root.setProperty("--card", pal.card);
+      root.setProperty("--border", pal.border);
+      root.setProperty("--input", pal.input);
+      root.setProperty("--accent", pal.accent);
+      root.setProperty("--text", pal.text);
+      root.setProperty("--muted", pal.muted);
+      root.setProperty("--stop-bg", pal.stopBg);
+      root.setProperty("--stop-border", pal.stopBorder);
+      root.setProperty("--stop-fg", pal.stopFg);
+
+      if (persist) {
+        state.theme = themeName;
+        saveState();
+      }
+      renderStations();
+    }
+
+    function setScreenLogo(url) {
+      screenLogo.innerHTML = "";
+      if (!url) {
+        screenLogo.textContent = "📻";
+        return;
+      }
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = "";
+      img.onerror = () => {
+        screenLogo.innerHTML = "";
+        screenLogo.textContent = "📻";
+      };
+      screenLogo.appendChild(img);
+    }
+
+    function renderStations() {
+      stationsGrid.innerHTML = "";
+
+      state.stations.forEach((st, idx) => {
+        const isActive = idx === currentIndex;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "station-btn" + (isActive ? " active" : "");
+        btn.setAttribute("aria-label", st.name);
+        btn.addEventListener("click", () => playStation(idx));
+
+        const logoWrap = document.createElement("div");
+        logoWrap.className = "card-logo";
+        if (st.logo) {
+          const img = document.createElement("img");
+          img.src = st.logo;
+          img.alt = "";
+          img.onerror = () => {
+            logoWrap.textContent = "📻";
+          };
+          logoWrap.appendChild(img);
+        } else {
+          logoWrap.textContent = "📻";
         }
 
-        stopButton.addEventListener('click', () => {
-            player.pause();
-            player.src = "";
-            currentIndex = -1;
-            isPlaying = false;
-            statusText.innerText = "ОБЕРІТЬ СТАНЦІЮ";
-            updateDisplayVisuals(null);
-            stopSpectrumAnimation();
-            renderPlaylist();
-            if ('mediaSession' in navigator) {
-                navigator.mediaSession.metadata = null;
-            }
-        });
+        btn.appendChild(logoWrap);
 
-        function handlePrev(e) {
-            e.preventDefault();
-            if (!stationsList.length) return;
-            let next = currentIndex - 1 < 0 ? stationsList.length - 1 : currentIndex - 1;
-            playStation(next);
+        if (isActive && isPlaying) {
+          const dot = document.createElement("span");
+          dot.className = "now-indicator";
+          btn.appendChild(dot);
         }
 
-        function handleNext(e) {
-            e.preventDefault();
-            if (!stationsList.length) return;
-            let next = currentIndex + 1 >= stationsList.length ? 0 : currentIndex + 1;
-            playStation(next);
+        stationsGrid.appendChild(btn);
+      });
+    }
+
+    function toggleFav(streamUrl) {
+      const i = state.favorites.indexOf(streamUrl);
+      if (i >= 0) state.favorites.splice(i, 1);
+      else state.favorites.push(streamUrl);
+      saveState();
+      renderEditorList();
+    }
+
+    async function playStation(idx) {
+      if (idx < 0 || idx >= state.stations.length) return;
+      currentIndex = idx;
+      const st = state.stations[idx];
+
+      if (state.theme === "Random") {
+        applyTheme("Random", false);
+      }
+
+      statusLabel.textContent = st.name.toUpperCase();
+      audioHint.textContent = "";
+      setScreenLogo(st.logo);
+      isPlaying = true;
+      stopSpectrumAnimation();
+      renderStations();
+      updateMediaSession(st, "playing");
+
+      try {
+        audioEl.pause();
+        audioEl.src = st.stream;
+        audioEl.volume = Math.max(0, Math.min(1, Number(volSlider.value) / 100));
+        audioEl.load();
+        await audioEl.play();
+        audioHint.textContent = "";
+        startSpectrumAnimation();
+      } catch (err) {
+        statusLabel.textContent = "ERR";
+        audioHint.textContent = (err && err.message) ? err.message : "";
+        isPlaying = false;
+        stopSpectrumAnimation();
+        updateMediaSession(st, "paused");
+      }
+    }
+
+    audioEl.addEventListener("playing", () => {
+      if (isPlaying && currentIndex >= 0 && state.stations[currentIndex]) {
+        const st = state.stations[currentIndex];
+        statusLabel.textContent = st.name.toUpperCase();
+        audioHint.textContent = "";
+        startSpectrumAnimation();
+        updateMediaSession(st, "playing");
+      }
+    });
+
+    audioEl.addEventListener("pause", () => {
+      stopSpectrumAnimation();
+      if (currentIndex >= 0 && state.stations[currentIndex]) {
+        updateMediaSession(state.stations[currentIndex], "paused");
+      }
+    });
+
+    audioEl.addEventListener("error", () => {
+      if (!isPlaying || currentIndex < 0) return;
+      statusLabel.textContent = "ERR";
+      stopSpectrumAnimation();
+    });
+
+    function stopStation() {
+      isPlaying = false;
+      currentIndex = -1;
+      audioEl.pause();
+      audioEl.removeAttribute("src");
+      audioEl.load();
+      statusLabel.textContent = "ОБЕРІТЬ СТАНЦІЮ";
+      audioHint.textContent = "";
+      setScreenLogo("");
+      stopSpectrumAnimation();
+      updateMediaSession(null, "none");
+      renderStations();
+    }
+
+    function prevStation() {
+      if (!state.stations.length) return;
+      const nextIdx = currentIndex <= 0 ? state.stations.length - 1 : currentIndex - 1;
+      playStation(nextIdx);
+    }
+
+    function nextStation() {
+      if (!state.stations.length) return;
+      const nextIdx = currentIndex + 1 >= state.stations.length ? 0 : currentIndex + 1;
+      playStation(nextIdx);
+    }
+
+    function deleteStation(idx) {
+      if (idx < 0 || idx >= state.stations.length) return;
+      state.stations.splice(idx, 1);
+      if (editIndex === idx) {
+        resetForm();
+      } else if (editIndex !== null && editIndex > idx) {
+        editIndex -= 1;
+      }
+      if (currentIndex === idx) {
+        stopStation();
+      } else if (currentIndex > idx) {
+        currentIndex -= 1;
+      }
+      saveState();
+      renderStations();
+      renderEditorList();
+    }
+
+    function moveStation(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= state.stations.length) return;
+      const temp = state.stations[idx];
+      state.stations[idx] = state.stations[target];
+      state.stations[target] = temp;
+
+      if (currentIndex === idx) currentIndex = target;
+      else if (currentIndex === target) currentIndex = idx;
+
+      if (editIndex === idx) editIndex = target;
+      else if (editIndex === target) editIndex = idx;
+
+      saveState();
+      renderStations();
+      renderEditorList();
+    }
+
+    /* Окремий редактор переліку станцій */
+    const listEditorModal = document.getElementById("listEditorModal");
+    const editorTitle = document.getElementById("editorTitle");
+    const editorList = document.getElementById("editorList");
+    const inpName = document.getElementById("inpName");
+    const inpUrl = document.getElementById("inpUrl");
+    const inpLogo = document.getElementById("inpLogo");
+
+    function resetForm() {
+      editIndex = null;
+      inpName.value = "";
+      inpUrl.value = "";
+      inpLogo.value = "";
+      editorTitle.textContent = "ПЕРЕЛІК СТАНЦІЙ";
+      renderEditorList();
+    }
+
+    function startEditInModal(idx) {
+      const st = state.stations[idx];
+      if (!st) return;
+      editIndex = idx;
+      inpName.value = st.name || "";
+      inpUrl.value = st.stream || "";
+      inpLogo.value = st.logo || "";
+      editorTitle.textContent = st.name.toUpperCase();
+      renderEditorList();
+      inpName.focus();
+    }
+
+    function renderEditorList() {
+      const favSet = new Set(state.favorites);
+      editorList.innerHTML = "";
+      state.stations.forEach((st, idx) => {
+        const isFav = favSet.has(st.stream);
+        const row = document.createElement("div");
+        row.className = "editor-item" + (editIndex === idx ? " editing" : "");
+
+        const info = document.createElement("div");
+        info.className = "editor-item-info";
+
+        const title = document.createElement("div");
+        title.className = "editor-item-name";
+        title.textContent = st.name;
+
+        const url = document.createElement("div");
+        url.className = "editor-item-url";
+        url.textContent = st.stream;
+
+        info.appendChild(title);
+        info.appendChild(url);
+
+        const actions = document.createElement("div");
+        actions.className = "editor-item-actions";
+
+        const favBtn = document.createElement("button");
+        favBtn.type = "button";
+        favBtn.className = "icon-action-btn fav-btn" + (isFav ? " fav-active" : "");
+        favBtn.textContent = "★";
+        favBtn.setAttribute("aria-label", "Обране");
+        favBtn.addEventListener("click", () => toggleFav(st.stream));
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "icon-action-btn";
+        upBtn.textContent = "↑";
+        upBtn.disabled = idx === 0;
+        upBtn.setAttribute("aria-label", "Вгору");
+        upBtn.addEventListener("click", () => moveStation(idx, -1));
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "icon-action-btn";
+        downBtn.textContent = "↓";
+        downBtn.disabled = idx === state.stations.length - 1;
+        downBtn.setAttribute("aria-label", "Вниз");
+        downBtn.addEventListener("click", () => moveStation(idx, 1));
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "icon-action-btn edit-pencil";
+        editBtn.innerHTML = "<span>✎</span>";
+        editBtn.setAttribute("aria-label", "Редагувати");
+        editBtn.addEventListener("click", () => startEditInModal(idx));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "icon-action-btn del-btn";
+        delBtn.textContent = "✕";
+        delBtn.setAttribute("aria-label", "Видалити");
+        delBtn.addEventListener("click", () => deleteStation(idx));
+
+        actions.appendChild(favBtn);
+        actions.appendChild(upBtn);
+        actions.appendChild(downBtn);
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        row.appendChild(info);
+        row.appendChild(actions);
+        editorList.appendChild(row);
+      });
+    }
+
+    function openListEditor(modeIndex = null) {
+      listEditorModal.classList.add("open");
+      if (modeIndex !== null && state.stations[modeIndex]) {
+        startEditInModal(modeIndex);
+      } else {
+        resetForm();
+        inpName.focus();
+      }
+    }
+
+    function closeListEditor() {
+      listEditorModal.classList.remove("open");
+      editIndex = null;
+    }
+
+    document.getElementById("btnOpenListEditor").addEventListener("click", () => openListEditor(null));
+    document.getElementById("btnAddStation").addEventListener("click", () => openListEditor(null));
+    document.getElementById("btnCloseListEditor").addEventListener("click", closeListEditor);
+    document.getElementById("btnClearForm").addEventListener("click", resetForm);
+
+    document.getElementById("btnSaveStation").addEventListener("click", () => {
+      const name = inpName.value.trim();
+      const stream = inpUrl.value.trim();
+      const logo = inpLogo.value.trim();
+      if (!name || !stream) {
+        inpName.focus();
+        return;
+      }
+      const item = { name, stream, logo };
+      if (editIndex !== null && state.stations[editIndex]) {
+        state.stations[editIndex] = item;
+        if (editIndex === currentIndex) {
+          statusLabel.textContent = name.toUpperCase();
+          setScreenLogo(logo);
+          updateMediaSession(item, isPlaying ? "playing" : "paused");
         }
+      } else {
+        state.stations.push(item);
+      }
+      saveState();
+      resetForm();
+      renderStations();
+    });
 
-        prevButton.addEventListener('touchend', handlePrev);
-        prevButton.addEventListener('click', handlePrev);
+    document.getElementById("btnExportM3U").addEventListener("click", () => {
+      const lines = ["#EXTM3U"];
+      for (const st of state.stations) {
+        const logoAttr = st.logo ? ` tvg-logo="${st.logo}"` : "";
+        lines.push(`#EXTINF:-1${logoAttr},${st.name}`);
+        lines.push(st.stream);
+      }
+      const blob = new Blob([lines.join("\n") + "\n"], { type: "audio/x-mpegurl;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "playlist.m3u";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
 
-        nextButton.addEventListener('touchend', handleNext);
-        nextButton.addEventListener('click', handleNext);
+    const fileInput = document.getElementById("fileInput");
+    document.getElementById("btnImportFile").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", async (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const text = await file.text();
+      let parsed = [];
 
-        window.startEditStation = function(streamUrl) {
-            const station = customStations.find(s => s.stream === streamUrl);
-            if (!station) return;
-
-            editingOriginalStream = streamUrl;
-            inputName.value = station.name;
-            inputUrl.value = station.stream;
-            inputLogo.value = station.logo || '';
-
-            formHeading.innerText = "Редагувати станцію";
-            addBtn.innerText = "💾 ЗБЕРЕГТИ ЗМІНИ";
-            cancelEditBtn.classList.add('show');
-            
-            addBoxContent.classList.remove('collapsed');
-            formArrow.innerText = '▼ Згорнути';
-            formToggleHeader.scrollIntoView({ behavior: 'smooth' });
-        };
-
-        function resetForm() {
-            editingOriginalStream = null;
-            inputName.value = '';
-            inputUrl.value = '';
-            inputLogo.value = '';
-            formHeading.innerText = "Додати станцію";
-            addBtn.innerText = "+ ДОДАТИ СТАНЦІЮ";
-            cancelEditBtn.classList.remove('show');
+      if (text.trim().startsWith("#EXTM3U") || /\.m3u8?$/i.test(file.name)) {
+        let curName = "";
+        let curLogo = "";
+        for (const raw of text.split(/\r?\n/)) {
+          const line = raw.trim();
+          if (line.startsWith("#EXTINF:")) {
+            const comma = line.indexOf(",");
+            curName = comma >= 0 ? line.slice(comma + 1).trim() : "";
+            const m = line.match(/tvg-logo="([^"]*)"/i);
+            curLogo = m ? m[1] : "";
+          } else if (/^https?:\/\//i.test(line)) {
+            parsed.push({ name: curName || "Station", stream: line, logo: curLogo });
+            curName = "";
+            curLogo = "";
+          }
         }
+      } else {
+        try {
+          const json = JSON.parse(text);
+          if (Array.isArray(json)) parsed = json;
+          else if (json && Array.isArray(json.stations)) parsed = json.stations;
+        } catch {
+          fileInput.value = "";
+          return;
+        }
+      }
 
-        cancelEditBtn.addEventListener('click', resetForm);
+      const clean = parsed
+        .filter((s) => s && s.stream)
+        .map((s) => ({
+          name: String(s.name || "Station"),
+          stream: String(s.stream),
+          logo: String(s.logo || "")
+        }));
 
-        addBtn.addEventListener('click', () => {
-            const name = inputName.value.trim();
-            const stream = inputUrl.value.trim();
-            const logo = inputLogo.value.trim();
+      if (!clean.length) {
+        fileInput.value = "";
+        return;
+      }
 
-            if (!name || !stream) {
-                showToast("Заповніть назву та URL");
-                return;
-            }
+      state.stations = clean;
+      currentIndex = -1;
+      editIndex = null;
+      isPlaying = false;
+      stopSpectrumAnimation();
+      updateMediaSession(null, "none");
+      saveState();
+      renderStations();
+      renderEditorList();
+      fileInput.value = "";
+    });
 
-            if (editingOriginalStream !== null) {
-                let customIndex = customStations.findIndex(s => s.stream === editingOriginalStream);
-                if (customIndex !== -1) {
-                    customStations[customIndex] = { name, stream, logo };
-                }
+    Object.keys(THEMES).concat(["Random"]).forEach((name) => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      themeSelect.appendChild(opt);
+    });
 
-                let listIndex = stationsList.findIndex(s => s.stream === editingOriginalStream);
-                if (listIndex !== -1) {
-                    stationsList[listIndex] = { name, stream, logo };
-                } else {
-                    let currentIndexByStream = stationsList.findIndex(s => s.stream === stream);
-                    if (currentIndexByStream !== -1) {
-                        stationsList[currentIndexByStream] = { name, stream, logo };
-                    }
-                }
+    themeSelect.value = state.theme;
+    themeSelect.addEventListener("change", () => applyTheme(themeSelect.value, true));
 
-                if (currentIndex !== -1 && (stationsList[currentIndex]?.stream === stream || stationsList[currentIndex]?.stream === editingOriginalStream)) {
-                    statusText.innerText = name.toUpperCase();
-                    updateDisplayVisuals({ name, stream, logo });
-                }
+    volSlider.value = String(state.volume);
+    audioEl.volume = state.volume / 100;
+    volSlider.addEventListener("input", () => {
+      const v = Number(volSlider.value);
+      audioEl.volume = Math.max(0, Math.min(1, v / 100));
+      state.volume = v;
+      saveState();
+      if (v <= 0) stopSpectrumAnimation();
+      else if (isPlaying && !audioEl.paused) startSpectrumAnimation();
+    });
 
-                showToast("Зміни збережено!");
-                resetForm();
-            } else {
-                customStations.push({ name, stream, logo });
-                stationsList.push({ name, stream, logo });
-                showToast("Станцію додано!");
-                inputName.value = '';
-                inputUrl.value = '';
-                inputLogo.value = '';
-            }
+    document.getElementById("btnPrev").addEventListener("click", prevStation);
+    document.getElementById("btnStop").addEventListener("click", stopStation);
+    document.getElementById("btnNext").addEventListener("click", nextStation);
 
-            localStorage.setItem('custom_radio_stations', JSON.stringify(customStations));
-            localStorage.setItem('radio_stations_order', JSON.stringify(stationsList));
-            renderPlaylist();
-        });
-
-        window.deleteCustomStation = function(streamUrl) {
-            if (editingOriginalStream === streamUrl) {
-                resetForm();
-            }
-            customStations = customStations.filter(s => s.stream !== streamUrl);
-            stationsList = stationsList.filter(s => s.stream !== streamUrl);
-
-            localStorage.setItem('custom_radio_stations', JSON.stringify(customStations));
-            localStorage.setItem('radio_stations_order', JSON.stringify(stationsList));
-
-            if (currentIndex !== -1 && stationsList[currentIndex]?.stream === streamUrl) {
-                stopButton.click();
-            } else {
-                renderPlaylist();
-            }
-            showToast("Станцію видалено");
-        };
-
-        const exportBtn = document.getElementById('export-btn');
-        const importBtn = document.getElementById('import-btn');
-        const importFileInput = document.getElementById('import-file-input');
-
-        exportBtn.addEventListener('click', () => {
-            let m3uContent = "#EXTM3U\n";
-            stationsList.forEach(s => {
-                let logoAttr = s.logo ? ` tvg-logo="${s.logo}"` : '';
-                m3uContent += `#EXTINF:-1${logoAttr},${s.name}\n`;
-                if (s.logo) {
-                    m3uContent += `#EXTVLCOPT:m3u-option=http-user-agent=RadioPlayer\n`;
-                }
-                m3uContent += `${s.stream}\n`;
-            });
-
-            const blob = new Blob([m3uContent], { type: 'audio/x-mpegurl;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `radio_playlist_${new Date().toISOString().slice(0,10)}.m3u`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            
-            showToast("Плейлист M3U збережено!");
-        });
-
-        importBtn.addEventListener('click', () => {
-            importFileInput.click();
-        });
-
-        importFileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                const content = event.target.result.trim();
-                let parsedStations = [];
-
-                if (content.startsWith('#EXTM3U') || file.name.endsWith('.m3u') || file.name.endsWith('.m3u8')) {
-                    const lines = content.split(/\r?\n/);
-                    let currentName = "";
-                    let currentLogo = "";
-
-                    lines.forEach(line => {
-                        line = line.trim();
-                        if (line.startsWith('#EXTINF:')) {
-                            const commaIdx = line.indexOf(',');
-                            if (commaIdx !== -1) {
-                                currentName = line.substring(commaIdx + 1).trim();
-                            }
-                            const logoMatch = line.match(/tvg-logo="([^"]+)"/i);
-                            if (logoMatch) {
-                                currentLogo = logoMatch[1];
-                            }
-                        } else if (line.startsWith('http://') || line.startsWith('https://')) {
-                            parsedStations.push({
-                                name: currentName || "Своя станція",
-                                stream: line,
-                                logo: currentLogo || ""
-                            });
-                            currentName = "";
-                            currentLogo = "";
-                        }
-                    });
-                } else {
-                    try {
-                        const importedData = JSON.parse(content);
-                        if (Array.isArray(importedData)) {
-                            parsedStations = importedData;
-                        } else if (importedData.stationsList && Array.isArray(importedData.stationsList)) {
-                            parsedStations = importedData.stationsList;
-                        }
-                    } catch (err) {
-                        showToast("Помилка читання JSON!");
-                        return;
-                    }
-                }
-
-                if (parsedStations.length === 0) {
-                    showToast("Не знайдено станцій у файлі!");
-                    return;
-                }
-
-                stationsList = parsedStations;
-                customStations = parsedStations.filter(s => !defaultStations.some(def => def.stream === s.stream));
-
-                localStorage.setItem('radio_stations_order', JSON.stringify(stationsList));
-                localStorage.setItem('custom_radio_stations', JSON.stringify(customStations));
-
-                renderPlaylist();
-                showToast(`Завантажено станцій: ${parsedStations.length}`);
-            };
-
-            reader.readAsText(file);
-            importFileInput.value = '';
-        });
-
-        renderPlaylist();
-    </script>
+    applyTheme(state.theme, false);
+    renderStations();
+  </script>
 </body>
 </html>

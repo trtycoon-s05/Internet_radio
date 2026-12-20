@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Radio Pro" />
@@ -20,6 +20,8 @@
       --stop-bg: #361417;
       --stop-border: #7f1d1d;
       --stop-fg: #f87171;
+      --grid-gap: clamp(4px, 0.8dvh, 8px);
+      --cols: 4;
     }
 
     * {
@@ -27,63 +29,103 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
-      padding: 14px 16px;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
       background-color: var(--bg);
       color: var(--text);
       font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    body {
       display: flex;
       justify-content: center;
-      min-height: 100vh;
+      padding: max(env(safe-area-inset-top), 6px) max(env(safe-area-inset-right), 8px) max(env(safe-area-inset-bottom), 8px) max(env(safe-area-inset-left), 8px);
     }
 
     .app {
       width: 100%;
-      max-width: 680px;
+      max-width: 500px;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      gap: clamp(4px, 0.8dvh, 8px);
+      overflow: hidden;
+    }
+
+    /* TOP: COMPACT PLAYER (no wasted space) */
+    .player-zone {
+      flex: 0 0 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(3px, 0.45dvh, 5px);
+      overflow: hidden;
+    }
+
+    /* BOTTOM: STATIONS LIST + FOOTER (takes all remaining height) */
+    .list-zone {
+      flex: 1 1 0%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(3px, 0.55dvh, 6px);
+      overflow: hidden;
     }
 
     .panel {
       background-color: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 14px;
+      border-radius: 10px;
+      padding: clamp(3px, 0.55dvh, 6px) 9px;
     }
 
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .top-label {
-      font-size: 11px;
+      font-size: clamp(9px, 1.2dvh, 11px);
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.35px;
+      white-space: nowrap;
     }
 
     .controls-right {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 0;
     }
 
     select, input[type="text"] {
       background-color: var(--input);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 600;
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-size: clamp(10px, 1.3dvh, 11.5px);
+      font-weight: 700;
       outline: none;
-      min-height: 42px;
+      height: clamp(22px, 3dvh, 28px);
+      min-height: 22px;
+    }
+
+    select {
+      min-width: 115px;
+      max-width: 190px;
+      padding-right: 18px;
     }
 
     select:focus, input[type="text"]:focus {
@@ -94,26 +136,25 @@
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.14) 100%), var(--card);
       color: var(--accent);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      min-height: 44px;
-      font-size: 12px;
+      border-radius: 8px;
+      padding: 2px 7px;
+      min-height: 22px;
+      font-size: clamp(10px, 1.3dvh, 12px);
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
       cursor: pointer;
       touch-action: manipulation;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: transform 0.1s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+      gap: 3px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.1s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     @media (hover: hover) {
       button:hover {
         border-color: var(--accent);
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.04);
       }
     }
 
@@ -128,43 +169,44 @@
       border-color: var(--stop-border);
     }
 
-    @media (hover: hover) {
-      button.btn-stop:hover {
-        border-color: var(--stop-fg);
-      }
-    }
-
     .screen {
+      flex: 0 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 12px 14px;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 9px;
     }
 
     .station-title {
       text-align: center;
-      font-size: 15px;
+      font-size: clamp(9.5px, 1.35dvh, 12px);
       font-weight: 900;
-      letter-spacing: 0.5px;
-      min-height: 22px;
+      letter-spacing: 0.35px;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 0;
     }
 
     .spec-row {
+      flex: 1 1 auto;
+      min-height: 0;
       display: grid;
-      grid-template-columns: 1fr 116px 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 7px;
       align-items: center;
     }
 
-    /* Піксельний спектр з index.html */
     .spectrum-side {
-      background: #030303;
-      padding: 5px 6px;
-      border-radius: 12px;
-      border: 1px solid #1a1a1a;
+      background: #050505;
+      padding: 2px 3px;
+      border-radius: 7px;
+      border: 1px solid #222222;
       display: flex;
-      gap: 3px;
-      height: 116px;
+      gap: 2.5px;
+      height: clamp(30px, 4.4dvh, 40px);
       align-items: flex-end;
       justify-content: center;
     }
@@ -172,7 +214,7 @@
     .spectrum-col {
       display: flex;
       flex-direction: column-reverse;
-      gap: 2px;
+      gap: 1.5px;
       flex: 1;
       height: 100%;
       justify-content: flex-start;
@@ -181,29 +223,30 @@
     .spectrum-pixel {
       width: 100%;
       flex: 1;
-      min-height: 10px;
-      background-color: #121212;
-      border-radius: 2px;
+      min-height: 2px;
+      background-color: #18181b;
+      border-radius: 1.5px;
       transition: background-color 0.05s ease, box-shadow 0.05s ease;
     }
 
-    .spectrum-pixel.row-0.lit { background-color: #311b92; box-shadow: 0 0 3px #311b92; }
-    .spectrum-pixel.row-1.lit { background-color: #0288d1; box-shadow: 0 0 3px #0288d1; }
-    .spectrum-pixel.row-2.lit { background-color: #00897b; box-shadow: 0 0 3px #00897b; }
-    .spectrum-pixel.row-3.lit { background-color: #fbc02d; box-shadow: 0 0 4px #fbc02d; }
-    .spectrum-pixel.row-4.lit { background-color: #f57c00; box-shadow: 0 0 4px #f57c00; }
-    .spectrum-pixel.row-5.lit { background-color: #d32f2f; box-shadow: 0 0 5px #d32f2f; }
+    .spectrum-pixel.row-0.lit { background-color: #311b92; box-shadow: 0 0 2px #311b92; }
+    .spectrum-pixel.row-1.lit { background-color: #0288d1; box-shadow: 0 0 2px #0288d1; }
+    .spectrum-pixel.row-2.lit { background-color: #00897b; box-shadow: 0 0 2px #00897b; }
+    .spectrum-pixel.row-3.lit { background-color: #fbc02d; box-shadow: 0 0 3px #fbc02d; }
+    .spectrum-pixel.row-4.lit { background-color: #f57c00; box-shadow: 0 0 3px #f57c00; }
+    .spectrum-pixel.row-5.lit { background-color: #d32f2f; box-shadow: 0 0 4px #d32f2f; }
 
     .logo-box {
-      width: 116px;
-      height: 116px;
-      border-radius: 14px;
+      height: clamp(30px, 4.4dvh, 40px);
+      width: clamp(30px, 4.4dvh, 40px);
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
       background-color: #ffffff;
       color: #111111;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 40px;
+      font-size: 18px;
       overflow: hidden;
       margin: 0 auto;
     }
@@ -218,24 +261,28 @@
     .transport-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .transport-row button {
-      min-height: 48px;
-      font-size: 20px;
+      height: clamp(24px, 3.2dvh, 30px);
+      font-size: clamp(12px, 1.7dvh, 15px);
+      line-height: 1;
+      padding: 1px 6px;
     }
 
     .vol-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 14px;
+      gap: 8px;
+      padding: clamp(2px, 0.4dvh, 5px) 9px;
+      flex-shrink: 0;
     }
 
     .vol-dot {
-      width: 10px;
-      height: 10px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background-color: var(--accent);
       flex-shrink: 0;
@@ -245,79 +292,55 @@
       flex: 1;
       accent-color: var(--accent);
       cursor: pointer;
-      height: 24px;
+      height: 16px;
+      margin: 0;
       touch-action: manipulation;
     }
 
     .section-title {
-      font-size: 11px;
+      font-size: clamp(9px, 1.15dvh, 10.5px);
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.35px;
       color: var(--muted);
       padding-left: 2px;
+      flex-shrink: 0;
     }
 
-    /* Видимі рівно 3 ряди карток станцій */
     .stations-scroll {
-      height: calc(3 * 132px + 2 * 10px + 12px);
+      flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 6px 4px;
-      border-radius: 14px;
+      padding: 1px;
+      border-radius: 10px;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
     }
 
-    @media (max-width: 620px) {
-      .stations-scroll {
-        height: calc(3 * 112px + 2 * 8px + 12px);
-      }
-    }
-
-    .stations-scroll::-webkit-scrollbar {
-      width: 10px;
-    }
-
-    .stations-scroll::-webkit-scrollbar-track {
-      background: var(--bg);
-    }
-
-    .stations-scroll::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 5px;
-    }
-
-    /* Мінімум 3 в ряду на будь-якому екрані, 4 на ширших */
+    /* Evenly fills both width and height of the 3/4 zone */
     .stations-grid {
+      width: 100%;
+      flex: 1 1 auto;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+      grid-auto-rows: 1fr;
+      gap: var(--grid-gap);
+      align-items: center;
+      justify-items: center;
     }
 
-    @media (max-width: 620px) {
-      .stations-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .spec-row {
-        grid-template-columns: 1fr 96px 1fr;
-      }
-      .logo-box {
-        width: 96px;
-        height: 96px;
-      }
-      .spectrum-side {
-        height: 96px;
-      }
-    }
-
-    /* Кнопка-картка станції: без тексту, логотип максимально розтягнутий, засвічування по контуру */
     .station-btn {
       width: 100%;
-      height: 132px;
-      padding: 4px;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 1 / 1;
+      padding: clamp(2px, 0.35dvh, 3.5px);
       background-color: var(--card);
       background-image: none;
-      border: 2px solid var(--border);
-      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      border-radius: clamp(11px, 1.8dvh, 16px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -325,33 +348,25 @@
       touch-action: manipulation;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
       transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
     }
 
     @media (hover: hover) {
       .station-btn:hover {
         border-color: var(--accent);
-        box-shadow: 0 0 0 1px var(--accent), 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent);
+        box-shadow: 0 0 0 1px var(--accent), 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent);
       }
     }
 
     .station-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent), 0 0 20px color-mix(in srgb, var(--accent) 60%, transparent);
     }
 
     .station-btn.active {
       border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent), 0 0 14px color-mix(in srgb, var(--accent) 38%, transparent);
-    }
-
-    @media (max-width: 620px) {
-      .station-btn {
-        height: 112px;
-        border-radius: 14px;
-      }
+      box-shadow: 0 0 0 1px var(--accent), 0 0 9px color-mix(in srgb, var(--accent) 38%, transparent);
     }
 
     .card-logo {
@@ -360,45 +375,41 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 40px;
+      font-size: 18px;
       overflow: hidden;
-      border-radius: 12px;
+      border-radius: clamp(8px, 1.4dvh, 13px);
       background-color: #ffffff;
       color: #111111;
-    }
-
-    @media (max-width: 620px) {
-      .card-logo {
-        font-size: 34px;
-        border-radius: 10px;
-      }
     }
 
     .card-logo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: inherit;
       display: block;
     }
 
     .now-indicator {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      width: 10px;
-      height: 10px;
+      bottom: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background-color: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
+      box-shadow: 0 0 5px var(--accent);
       pointer-events: none;
     }
 
-    /* Кольоровий олівець під кутом */
     .edit-pencil {
-      font-size: 16px;
+      font-size: clamp(11px, 1.4dvh, 13px);
       font-weight: 900;
       background: linear-gradient(135deg, rgba(250, 204, 21, 0.14), rgba(236, 72, 153, 0.14));
       border-color: rgba(249, 115, 22, 0.35);
+      flex-shrink: 0;
+      height: clamp(22px, 3dvh, 28px);
+      min-height: 22px;
     }
 
     .edit-pencil span {
@@ -408,13 +419,6 @@
       display: inline-block;
       transform: rotate(-18deg);
       filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
-      transition: transform 0.14s ease;
-    }
-
-    @media (hover: hover) {
-      .edit-pencil:hover span {
-        transform: rotate(-18deg) scale(1.15);
-      }
     }
 
     .del-btn {
@@ -431,19 +435,26 @@
     .footer-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .footer-actions button {
-      min-height: 46px;
-      font-size: 15px;
+      height: clamp(26px, 3.6dvh, 34px);
+      font-size: clamp(12px, 1.7dvh, 15px);
+      padding: 2px 6px;
     }
 
     .hint-text {
-      font-size: 11px;
+      font-size: 8px;
       color: var(--muted);
-      line-height: 1.35;
+      line-height: 1.1;
       text-align: center;
+      flex-shrink: 0;
+    }
+
+    .hint-text:empty {
+      display: none;
     }
 
     .modal-backdrop {
@@ -453,7 +464,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
       z-index: 100;
     }
 
@@ -463,27 +474,27 @@
 
     .modal-card {
       width: 100%;
-      max-width: 600px;
-      max-height: 88vh;
+      max-width: 420px;
+      max-height: 86dvh;
       overflow-y: auto;
       background-color: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .modal-title {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--accent);
       letter-spacing: 0.4px;
@@ -492,20 +503,20 @@
     .form-col {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .modal-row {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
 
     .editor-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 36vh;
+      gap: 6px;
+      max-height: 36dvh;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -513,12 +524,12 @@
     .editor-item {
       background-color: var(--input);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
+      border-radius: 10px;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .editor-item.editing {
@@ -530,11 +541,11 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
     }
 
     .editor-item-name {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
@@ -542,7 +553,7 @@
     }
 
     .editor-item-url {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -552,65 +563,68 @@
     .editor-item-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .icon-action-btn {
-      min-width: 34px;
-      min-height: 34px;
-      padding: 4px 8px;
-      border-radius: 10px;
-      font-size: 13px;
+      min-width: 28px;
+      min-height: 28px;
+      padding: 3px 6px;
+      border-radius: 8px;
+      font-size: 12px;
       box-shadow: none;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="panel top-bar">
-      <div class="top-label">INTERNET RADIO</div>
-      <div class="controls-right">
-        <select id="themeSelect"></select>
-        <button id="btnOpenListEditor" class="edit-pencil" type="button" aria-label="Редактор списку"><span>✎</span></button>
+    <div class="player-zone">
+      <div class="panel top-bar">
+        <div class="top-label">СКІН</div>
+        <div class="controls-right">
+          <select id="themeSelect" aria-label="Вибір скіну"></select>
+          <button id="btnOpenListEditor" class="edit-pencil" type="button" aria-label="Редактор списку"><span>✎</span></button>
+        </div>
+      </div>
+
+      <div class="panel screen">
+        <div id="statusLabel" class="station-title">ОБЕРІТЬ СТАНЦІЮ</div>
+        <div class="spec-row">
+          <div class="spectrum-side" id="left-spectrum"></div>
+          <div id="screenLogo" class="logo-box">📻</div>
+          <div class="spectrum-side" id="right-spectrum"></div>
+        </div>
+        <div id="audioHint" class="hint-text"></div>
+      </div>
+
+      <div class="transport-row">
+        <button id="btnPrev" type="button" aria-label="Назад">⏮</button>
+        <button id="btnStop" class="btn-stop" type="button" aria-label="Стоп">■</button>
+        <button id="btnNext" type="button" aria-label="Вперед">⏭</button>
+      </div>
+
+      <div class="panel vol-row">
+        <span class="vol-dot"></span>
+        <input id="volSlider" type="range" min="0" max="100" value="70" aria-label="Гучність" />
       </div>
     </div>
 
-    <div class="panel screen">
-      <div id="statusLabel" class="station-title">ОБЕРІТЬ СТАНЦІЮ</div>
-      <div class="spec-row">
-        <div class="spectrum-side" id="left-spectrum"></div>
-        <div id="screenLogo" class="logo-box">📻</div>
-        <div class="spectrum-side" id="right-spectrum"></div>
+    <div class="list-zone">
+      <div class="section-title">СПИСОК РАДІОСТАНЦІЙ</div>
+      <div id="stationsScroll" class="stations-scroll">
+        <div id="stationsGrid" class="stations-grid"></div>
       </div>
-      <div id="audioHint" class="hint-text"></div>
-    </div>
 
-    <div class="transport-row">
-      <button id="btnPrev" type="button" aria-label="Назад">⏮</button>
-      <button id="btnStop" class="btn-stop" type="button" aria-label="Стоп">■</button>
-      <button id="btnNext" type="button" aria-label="Вперед">⏭</button>
-    </div>
-
-    <div class="panel vol-row">
-      <span class="vol-dot"></span>
-      <input id="volSlider" type="range" min="0" max="100" value="70" aria-label="Гучність" />
-    </div>
-
-    <div class="section-title">СПИСОК РАДІОСТАНЦІЙ</div>
-    <div id="stationsScroll" class="stations-scroll">
-      <div id="stationsGrid" class="stations-grid"></div>
-    </div>
-
-    <div class="footer-actions">
-      <button id="btnAddStation" type="button" aria-label="Додати станцію">＋</button>
-      <button id="btnExportM3U" type="button" aria-label="Експорт M3U">⇪</button>
-      <button id="btnImportFile" type="button" aria-label="Імпорт M3U або JSON">⇬</button>
-      <input id="fileInput" type="file" accept=".m3u,.m3u8,.json,application/json" style="display:none" />
+      <div class="footer-actions">
+        <button id="btnAddStation" type="button" aria-label="Додати станцію">＋</button>
+        <button id="btnExportM3U" type="button" aria-label="Експорт M3U">⇪</button>
+        <button id="btnImportFile" type="button" aria-label="Імпорт M3U або JSON">⇬</button>
+        <input id="fileInput" type="file" accept=".m3u,.m3u8,.json,application/json" style="display:none" />
+      </div>
     </div>
   </div>
 
-  <!-- Окремий редактор переліку станцій (додавання, редагування, видалення, порядок, обране) -->
   <div id="listEditorModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header">
@@ -636,7 +650,7 @@
   <audio id="audioEl" preload="none" playsinline webkit-playsinline></audio>
 
   <script>
-    const STORAGE_KEY = "internet_radio_pro_web_v13";
+    const STORAGE_KEY = "internet_radio_pro_web_v27";
 
     const THEMES = {
       "Retro Amber": {
@@ -789,6 +803,15 @@
     const audioHint = document.getElementById("audioHint");
     const volSlider = document.getElementById("volSlider");
     const stationsGrid = document.getElementById("stationsGrid");
+    const stationsScroll = document.getElementById("stationsScroll");
+
+    function syncScrollHeight() {
+      if (stationsScroll) {
+        stationsScroll.style.maxHeight = "none";
+      }
+    }
+
+    window.addEventListener("resize", syncScrollHeight);
 
     function updateMediaSession(station, playbackState = "none") {
       if (!("mediaSession" in navigator)) return;
@@ -924,8 +947,11 @@
 
     function renderStations() {
       stationsGrid.innerHTML = "";
+      const list = (Array.isArray(state.stations) && state.stations.length)
+        ? state.stations
+        : DEFAULT_STATIONS;
 
-      state.stations.forEach((st, idx) => {
+      list.forEach((st, idx) => {
         const isActive = idx === currentIndex;
 
         const btn = document.createElement("button");
@@ -958,6 +984,8 @@
 
         stationsGrid.appendChild(btn);
       });
+
+      requestAnimationFrame(syncScrollHeight);
     }
 
     function toggleFav(streamUrl) {
@@ -1087,7 +1115,6 @@
       renderEditorList();
     }
 
-    /* Окремий редактор переліку станцій */
     const listEditorModal = document.getElementById("listEditorModal");
     const editorTitle = document.getElementById("editorTitle");
     const editorList = document.getElementById("editorList");
@@ -1316,7 +1343,7 @@
       themeSelect.appendChild(opt);
     });
 
-    themeSelect.value = state.theme;
+    themeSelect.value = THEMES[state.theme] || state.theme === "Random" ? state.theme : "Retro Amber";
     themeSelect.addEventListener("change", () => applyTheme(themeSelect.value, true));
 
     volSlider.value = String(state.volume);
@@ -1334,7 +1361,7 @@
     document.getElementById("btnStop").addEventListener("click", stopStation);
     document.getElementById("btnNext").addEventListener("click", nextStation);
 
-    applyTheme(state.theme, false);
+    applyTheme(themeSelect.value, false);
     renderStations();
   </script>
 </body>

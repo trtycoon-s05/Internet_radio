@@ -22,6 +22,7 @@
       --stop-fg: #f87171;
       --grid-gap: clamp(4px, 0.8dvh, 8px);
       --cols: 4;
+      --tile-size: 72px;
     }
 
     * {
@@ -307,40 +308,37 @@
     }
 
     .stations-scroll {
-      flex: 1 1 auto;
+      flex: 1 1 0%;
       min-height: 0;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 1px;
+      padding: 2px;
       border-radius: 10px;
       -webkit-overflow-scrolling: touch;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Evenly fills both width and height of the 3/4 zone */
+    /* Auto-scaled square grid that fits available screen area */
     .stations-grid {
-      width: 100%;
-      flex: 1 1 auto;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-auto-rows: 1fr;
+      grid-template-columns: repeat(var(--cols), var(--tile-size));
+      grid-auto-rows: var(--tile-size);
       gap: var(--grid-gap);
-      align-items: center;
-      justify-items: center;
+      justify-content: center;
+      align-content: center;
+      margin: auto;
     }
 
     .station-btn {
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      aspect-ratio: 1 / 1;
-      padding: clamp(2px, 0.35dvh, 3.5px);
+      width: var(--tile-size);
+      height: var(--tile-size);
+      padding: clamp(2px, calc(var(--tile-size) * 0.045), 4px);
       background-color: var(--card);
       background-image: none;
       border: 1.5px solid var(--border);
-      border-radius: clamp(11px, 1.8dvh, 16px);
+      border-radius: clamp(9px, calc(var(--tile-size) * 0.19), 18px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -375,9 +373,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: clamp(14px, calc(var(--tile-size) * 0.32), 24px);
       overflow: hidden;
-      border-radius: clamp(8px, 1.4dvh, 13px);
+      border-radius: clamp(7px, calc(var(--tile-size) * 0.15), 14px);
       background-color: #ffffff;
       color: #111111;
     }
@@ -650,7 +648,7 @@
   <audio id="audioEl" preload="none" playsinline webkit-playsinline></audio>
 
   <script>
-    const STORAGE_KEY = "internet_radio_pro_web_v27";
+    const STORAGE_KEY = "internet_radio_pro_web_v28";
 
     const THEMES = {
       "Retro Amber": {
@@ -805,13 +803,46 @@
     const stationsGrid = document.getElementById("stationsGrid");
     const stationsScroll = document.getElementById("stationsScroll");
 
-    function syncScrollHeight() {
-      if (stationsScroll) {
-        stationsScroll.style.maxHeight = "none";
+    function syncGridScale() {
+      if (!stationsScroll || !stationsGrid) return;
+      const count = stationsGrid.children.length || 1;
+      const style = getComputedStyle(stationsScroll);
+      const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) || 4;
+      const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) || 4;
+      const availW = Math.max(0, stationsScroll.clientWidth - padX);
+      const availH = Math.max(0, stationsScroll.clientHeight - padY);
+      if (availW <= 0 || availH <= 0) return;
+
+      const gap = Math.max(4, Math.min(8, Math.round(availH * 0.014)));
+      let bestCols = 4;
+      let bestSize = 0;
+
+      const minCols = Math.min(count, 3);
+      const maxCols = Math.min(count, availW > availH ? 8 : 6);
+
+      for (let cols = minCols; cols <= maxCols; cols++) {
+        const rows = Math.ceil(count / cols);
+        const maxTileW = (availW - gap * (cols - 1)) / cols;
+        const maxTileH = (availH - gap * (rows - 1)) / rows;
+        const size = Math.floor(Math.min(maxTileW, maxTileH));
+        if (size > bestSize) {
+          bestSize = size;
+          bestCols = cols;
+        }
       }
+
+      const finalSize = Math.max(40, bestSize);
+      const root = document.documentElement.style;
+      root.setProperty("--cols", String(bestCols));
+      root.setProperty("--tile-size", `${finalSize}px`);
+      root.setProperty("--grid-gap", `${gap}px`);
+
+      const totalH = Math.ceil(count / bestCols) * finalSize + (Math.ceil(count / bestCols) - 1) * gap;
+      stationsScroll.style.alignItems = totalH <= availH ? "center" : "flex-start";
     }
 
-    window.addEventListener("resize", syncScrollHeight);
+    window.addEventListener("resize", syncGridScale);
+    window.addEventListener("orientationchange", () => setTimeout(syncGridScale, 120));
 
     function updateMediaSession(station, playbackState = "none") {
       if (!("mediaSession" in navigator)) return;
@@ -985,7 +1016,7 @@
         stationsGrid.appendChild(btn);
       });
 
-      requestAnimationFrame(syncScrollHeight);
+      requestAnimationFrame(syncGridScale);
     }
 
     function toggleFav(streamUrl) {
